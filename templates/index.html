@@ -1,0 +1,3691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, shrink-to-fit=no, viewport-fit=cover">
+    <title>Robotex ERP | Field Trainers Attendance & Monitoring Portal</title>
+    
+    <!-- Search Engine Optimization (SEO) for Google Search -->
+    <meta name="description" content="Robotex ERP - Official field trainers attendance automation, real-time work hours monitoring, and multi-center reporting portal for Robotex India.">
+    <meta name="keywords" content="Robotex ERP, robotex erp, Robotex India ERP, robotex attendance, robotexerp.online, robotex erp portal">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="Robotex India">
+    <link rel="canonical" href="https://robotexerp.online/">
+
+    <!-- Open Graph for Social Previews & Google -->
+    <meta property="og:title" content="Robotex ERP | Field Trainers Attendance & Monitoring Portal">
+    <meta property="og:description" content="Robotex ERP - Attendance tracking and work hours monitoring portal for Robotex India field trainers.">
+    <meta property="og:url" content="https://robotexerp.online/">
+    <meta property="og:type" content="website">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-base: #F9FAFB;
+            --bg-surface: #FFFFFF;
+            --bg-card: #FFFFFF;
+            --bg-card-hover: #FEF2F2;
+            --primary: #C9182B;          /* Robotex Official Brand Red */
+            --primary-glow: rgba(201, 24, 43, 0.20);
+            --primary-dark: #A51020;
+            --secondary: #991B1B;        /* Deep Crimson */
+            --secondary-glow: rgba(153, 27, 27, 0.18);
+            --accent-teal: #0D9488;
+            --accent-teal-glow: rgba(13, 148, 136, 0.20);
+            --success: #059669;
+            --success-glow: rgba(5, 150, 105, 0.15);
+            --warning: #D97706;
+            --warning-glow: rgba(217, 119, 6, 0.15);
+            --danger: #DC2626;
+            --danger-glow: rgba(220, 38, 38, 0.15);
+            --border: #E5E7EB;
+            --border-hover: #FECDD3;
+            --text-main: #111827;        /* Crisp Charcoal */
+            --text-body: #374151;
+            --text-muted: #6B7280;       /* Muted Slate */
+            --text-subtle: #9CA3AF;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        html {
+            width: 100%;
+            max-width: 100vw;
+            overflow-x: hidden;
+            -webkit-text-size-adjust: 100%;
+            touch-action: manipulation;
+        }
+
+        body {
+            width: 100%;
+            max-width: 100vw;
+            overflow-x: hidden;
+            position: relative;
+            background-color: var(--bg-base);
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(201, 24, 43, 0.05) 0px, transparent 45%),
+                radial-gradient(at 100% 0%, rgba(153, 27, 27, 0.03) 0px, transparent 45%),
+                radial-gradient(at 50% 100%, rgba(225, 29, 72, 0.02) 0px, transparent 45%);
+            background-attachment: fixed;
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            touch-action: manipulation;
+        }
+
+        ::-webkit-scrollbar { width: 7px; height: 7px; }
+        ::-webkit-scrollbar-track { background: #F3F4F6; }
+        ::-webkit-scrollbar-thumb { background: #D1D5DB; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #9CA3AF; }
+
+        /* HEADER & LOGO */
+        header {
+            width: 100%;
+            max-width: 100vw;
+            box-sizing: border-box;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            border-bottom: 2px solid #F3F4F6;
+            padding: 8px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            box-shadow: 0 2px 12px -2px rgba(201, 24, 43, 0.04);
+        }
+
+        .brand-group {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .robotex-logo-box {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            line-height: 1;
+            cursor: pointer;
+        }
+
+        .rx-logo-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 28px;
+            font-weight: 800;
+            color: #C9182B;
+            letter-spacing: -0.8px;
+            text-transform: lowercase;
+            line-height: 0.95;
+        }
+
+        .rx-logo-subtitle {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 11px;
+            font-weight: 700;
+            color: #1E293B;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            margin-top: 2px;
+        }
+
+        .rx-year {
+            color: #C9182B;
+            font-weight: 800;
+            font-size: 10px;
+        }
+
+        .brand-divider {
+            width: 1px;
+            height: 38px;
+            background: #E5E7EB;
+        }
+
+        .brand-text h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 18px;
+            font-weight: 800;
+            letter-spacing: -0.3px;
+            color: #111827;
+        }
+
+        .brand-text p {
+            font-size: 12px;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+        }
+
+        .badge-live {
+            background: #ECFDF5;
+            color: var(--success);
+            border: 1px solid #A7F3D0;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .badge-live::before {
+            content: "";
+            width: 6px;
+            height: 6px;
+            background: var(--success);
+            border-radius: 50%;
+            box-shadow: 0 0 8px var(--success);
+            animation: pulseDot 1.5s infinite;
+        }
+
+        @keyframes pulseDot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.4; transform: scale(0.8); }
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+
+        .user-profile-wrapper {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #F8FAFC;
+            border: 1px solid #E2E8F0;
+            padding: 3px 4px 3px 10px;
+            border-radius: 9999px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+            transition: all 0.2s ease;
+        }
+
+        .user-profile-wrapper:hover {
+            border-color: #CBD5E1;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+        }
+
+        .user-badge-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            font-weight: 700;
+            color: #1E293B;
+            padding-right: 2px;
+        }
+
+        .user-badge-avatar {
+            font-size: 13px;
+            line-height: 1;
+        }
+
+        .user-badge-name {
+            font-weight: 700;
+            color: #0F172A;
+            max-width: 150px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .user-badge-role-tag {
+            background: #FEF2F2;
+            color: #C9182B;
+            border: 1px solid #FECACA;
+            padding: 2px 7px;
+            border-radius: 9999px;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            line-height: 1.2;
+        }
+
+        .btn-pwd {
+            background: #FFFFFF;
+            border: 1px solid #CBD5E1;
+            color: #334155;
+            padding: 5px 11px;
+            font-size: 12px;
+            border-radius: 9999px;
+            font-weight: 700;
+            gap: 5px;
+            display: inline-flex;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+        }
+
+        .btn-pwd:hover {
+            background: #FEF2F2;
+            border-color: #F87171;
+            color: #991B1B;
+            transform: translateY(-1px);
+            box-shadow: 0 3px 8px rgba(201, 24, 43, 0.12);
+        }
+
+        .btn-pwd:active {
+            transform: translateY(0);
+        }
+
+        .btn-pwd .btn-icon {
+            font-size: 13px;
+        }
+
+        .header-actions-divider {
+            width: 1px;
+            height: 24px;
+            background: #E2E8F0;
+            margin: 0 2px;
+        }
+
+        .btn-compact {
+            padding: 7px 12px;
+            font-size: 12px;
+            border-radius: 9px;
+            font-weight: 600;
+        }
+
+        /* BUTTONS */
+        .btn {
+            padding: 8px 16px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            border: none;
+            outline: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: #FFFFFF;
+            box-shadow: 0 4px 14px var(--primary-glow);
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 6px 18px rgba(201, 24, 43, 0.4);
+            transform: translateY(-1px);
+        }
+
+        .btn-sheet {
+            background: linear-gradient(135deg, #0D9488, #059669);
+            color: #FFFFFF;
+            box-shadow: 0 4px 14px var(--accent-teal-glow);
+        }
+
+        .btn-sheet:hover {
+            box-shadow: 0 6px 18px rgba(13, 148, 136, 0.35);
+            transform: translateY(-1px);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, var(--success), #047857);
+            color: #FFFFFF;
+            box-shadow: 0 4px 14px var(--success-glow);
+        }
+
+        .btn-success:hover {
+            transform: translateY(-1px);
+        }
+
+        .btn-outline {
+            background: #FFFFFF;
+            border: 1px solid var(--border);
+            color: var(--text-body);
+        }
+
+        .btn-outline:hover {
+            background: #FEF2F2;
+            border-color: var(--border-hover);
+            color: var(--primary);
+            transform: translateY(-1px);
+        }
+
+        .btn-danger {
+            background: #FFF1F2;
+            border: 1px solid #FECDD3;
+            color: var(--danger);
+        }
+
+        .btn-danger:hover {
+            background: #FFE4E6;
+            box-shadow: 0 4px 12px var(--danger-glow);
+        }
+
+        /* NAVIGATION TABS */
+        .nav-tabs {
+            width: 100%;
+            max-width: 100vw;
+            box-sizing: border-box;
+            display: flex;
+            gap: 6px;
+            padding: 0 24px;
+            margin: 6px 0;
+            border-bottom: 1px solid var(--border);
+            background: #FFFFFF;
+        }
+
+        .tab-btn {
+            padding: 6px 14px;
+            background: transparent;
+            border: none;
+            border-bottom: 2.5px solid transparent;
+            color: var(--text-muted);
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            border-radius: 6px 6px 0 0;
+            flex-shrink: 0;
+            white-space: nowrap;
+        }
+
+        .tab-btn:hover { 
+            color: var(--primary);
+            background: #FEF2F2;
+        }
+
+        .tab-btn.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+            background: #FEF2F2;
+            font-weight: 700;
+        }
+
+        /* MAIN CONTENT AREA */
+        main {
+            padding: 10px 24px 14px 24px;
+            flex: 1 1 auto;
+            max-width: 1600px;
+            width: 100%;
+            min-width: 0;
+            box-sizing: border-box;
+            margin: 0 auto;
+            overflow-x: hidden;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.25s ease;
+            width: 100%;
+            max-width: 100%;
+        }
+
+        .tab-content.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* KPI STATS CARDS */
+        .kpi-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .kpi-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 10px 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.2s;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+        }
+
+        .kpi-card:hover {
+            border-color: #FECDD3;
+            box-shadow: 0 4px 12px -2px rgba(201, 24, 43, 0.1);
+            transform: translateY(-1px);
+        }
+
+        .kpi-card::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--primary);
+        }
+
+        .kpi-card.emerald::after { background: var(--success); }
+        .kpi-card.amber::after { background: var(--warning); }
+        .kpi-card.royal::after { background: var(--secondary); }
+
+        .kpi-icon {
+            width: 32px;
+            height: 32px;
+            min-width: 32px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            background: #FEF2F2;
+            border: 1px solid #FECDD3;
+            color: var(--primary);
+            flex-shrink: 0;
+        }
+
+        .kpi-card.emerald .kpi-icon { background: #ECFDF5; border-color: #D1FAE5; }
+        .kpi-card.amber .kpi-icon { background: #FFFBEB; border-color: #FEF3C7; }
+        .kpi-card.royal .kpi-icon { background: #FFF1F2; border-color: #FECDD3; color: var(--secondary); }
+
+        .kpi-info h4 {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            margin-bottom: 2px;
+            line-height: 1.2;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .kpi-info .kpi-number {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--text-main);
+            line-height: 1.1;
+        }
+
+        /* PANELS */
+        .panel {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 16px;
+            margin-bottom: 16px;
+            box-shadow: 0 2px 12px -2px rgba(15, 23, 42, 0.04);
+            width: 100%;
+            max-width: 100%;
+            min-width: 0;
+            box-sizing: border-box;
+            overflow: hidden;
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+            gap: 10px;
+            width: 100%;
+            max-width: 100%;
+        }
+
+        .panel-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* UNIFIED SINGLE-VIEWPORT TABLE CARD */
+        .table-card {
+            display: flex;
+            flex-direction: column;
+            height: calc(100vh - 270px);
+            min-height: 420px;
+            background: #FFFFFF;
+            border-radius: 12px;
+            border: 1px solid #E2E8F0;
+            overflow: hidden;
+            box-shadow: 0 2px 8px -2px rgba(15, 23, 42, 0.04);
+        }
+
+        .table-card-header {
+            flex-shrink: 0;
+            padding: 10px 16px;
+            border-bottom: 1px solid #F1F5F9;
+            background: #FFFFFF;
+        }
+
+        .table-scroll-container {
+            flex: 1 1 auto;
+            overflow-y: auto;
+            overflow-x: auto;
+            position: relative;
+            background: #FFFFFF;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .table-scroll-container thead th {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: #F8FAFC !important;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+            padding: 8px 10px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            color: #475569;
+            border-bottom: 2px solid #E2E8F0;
+            white-space: nowrap;
+        }
+
+        .table-card-footer {
+            flex-shrink: 0;
+            padding: 8px 16px;
+            background: #FFFFFF;
+            border-top: 1px solid #E2E8F0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 -1px 3px rgba(0, 0, 0, 0.02);
+            z-index: 5;
+        }
+
+        /* TABLES & ENTERPRISE COMPACT GRID */
+        .table-responsive,
+        .table-container {
+            max-height: 70vh;
+            overflow-x: auto;
+            overflow-y: auto;
+            position: relative;
+            border-radius: 12px;
+            border: 1px solid #E2E8F0;
+            background: #FFFFFF;
+            -webkit-overflow-scrolling: touch;
+            width: 100%;
+            max-width: 100%;
+            box-sizing: border-box;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            font-size: 12.5px;
+            text-align: left;
+            min-width: 820px;
+        }
+
+        .enterprise-table {
+            min-width: 1460px;
+            table-layout: fixed;
+            width: 100%;
+        }
+
+        #trainersTab table {
+            min-width: 580px;
+        }
+
+        thead th {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: #F8FAFC !important;
+            color: #475569;
+            font-weight: 700;
+            padding: 8px 10px;
+            border-bottom: 2px solid #E2E8F0;
+            text-transform: uppercase;
+            font-size: 11px;
+            letter-spacing: 0.5px;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+            white-space: nowrap;
+        }
+
+        tbody td {
+            padding: 8px 12px;
+            border-bottom: 1px solid #F1F5F9;
+            color: var(--text-body);
+            vertical-align: middle;
+            font-size: 12.5px;
+            line-height: 1.35;
+        }
+
+        /* Subtle Alternating Zebra Rows */
+        tbody tr:nth-child(even) td {
+            background-color: #F8FAFC;
+        }
+
+        tbody tr:nth-child(odd) td {
+            background-color: #FFFFFF;
+        }
+
+        /* Smooth Row Hover Effect */
+        tbody tr:hover td { 
+            background: #F1F5F9 !important; 
+        }
+
+        tbody tr.row-voided td {
+            background-color: #F8FAFC !important;
+            opacity: 0.75;
+        }
+
+        /* Location & Address Overflow Truncation */
+        .location-cell {
+            max-width: 180px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            display: block;
+            cursor: pointer;
+            font-size: 11.5px;
+            line-height: 1.35;
+            transition: color 0.15s ease;
+        }
+
+        .location-cell:hover {
+            color: #0F172A;
+            text-decoration: underline;
+        }
+
+        .remarks-cell {
+            max-width: 180px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            display: block;
+            cursor: pointer;
+            font-size: 11.5px;
+            line-height: 1.35;
+        }
+
+        /* Compact Action Badge Buttons */
+        .btn-badge-action {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 600;
+            border: 1px solid #CBD5E1;
+            background: #FFFFFF;
+            color: #334155;
+            cursor: pointer;
+            line-height: 1.2;
+            transition: all 0.15s ease;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+        }
+
+        .btn-badge-action:hover {
+            background: #F1F5F9;
+            border-color: #94A3B8;
+            color: #0F172A;
+        }
+
+        .btn-badge-action.btn-badge-void {
+            border-color: #FECACA;
+            color: #DC2626;
+            background: #FFF5F5;
+        }
+
+        .btn-badge-action.btn-badge-void:hover {
+            background: #FEE2E2;
+            border-color: #F87171;
+            color: #B91C1C;
+        }
+
+        /* STATUS BADGES */
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+        }
+
+        .badge-present { background: #ECFDF5; color: #059669; border: 1px solid #A7F3D0; }
+        .badge-missing_logout { background: #FFFBEB; color: #D97706; border: 1px solid #FDE68A; }
+        .badge-irregular { background: #FFF1F2; color: #DC2626; border: 1px solid #FECDD3; }
+
+        /* Dynamic Work Hours Styling (8-Hour Standard Shift Threshold = 4.00h) */
+        .hours-standard-full {
+            font-weight: 800;
+            color: #16A34A; /* Bold Green (>= 4.00 hrs) */
+        }
+        .hours-standard-short {
+            font-weight: 800;
+            color: #DC2626; /* Red (< 4.00 hrs) */
+        }
+        .hours-in-shift {
+            font-weight: 700;
+            color: #64748B; /* Neutral Gray (In-shift / Pending Logout) */
+        }
+
+        .tag-ocr {
+            font-size: 11px;
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .tag-ocr-verified { background: #FEF2F2; color: #C9182B; border: 1px solid #FECDD3; font-weight: 700; }
+
+        /* FORMS & INPUTS */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 18px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .form-group label {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-body);
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        .form-control {
+            background: #FFFFFF;
+            border: 1px solid #CBD5E1;
+            border-radius: 10px;
+            padding: 10px 14px;
+            color: var(--text-main);
+            font-size: 13px;
+            outline: none;
+            transition: all 0.2s;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--primary-glow);
+        }
+
+        /* SEARCH BAR */
+        .search-box {
+            position: relative;
+            min-width: 260px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 8px 14px 8px 36px;
+            background: #FFFFFF;
+            border: 1px solid #CBD5E1;
+            border-radius: 8px;
+            color: var(--text-main);
+            font-size: 13px;
+            outline: none;
+            transition: all 0.2s;
+        }
+
+        .search-box input:focus { 
+            border-color: var(--primary); 
+            box-shadow: 0 0 0 3px var(--primary-glow);
+        }
+
+        .search-box .search-icon {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        /* TOAST NOTIFICATION */
+        #toastContainer {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .toast {
+            background: #0F172A;
+            color: #FFFFFF;
+            padding: 13px 20px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.25);
+            font-size: 13px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            animation: slideIn 0.25s ease;
+        }
+
+        .toast.toast-success {
+            background: #064E3B;
+            border-left: 4px solid #10B981;
+        }
+
+        .toast.toast-error {
+            background: #7F1D1D;
+            border-left: 4px solid #EF4444;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        /* MODALS */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(15, 23, 42, 0.5);
+            backdrop-filter: blur(8px);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-card {
+            background: #FFFFFF;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 36px;
+            max-width: 440px;
+            width: 90%;
+            box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.2);
+            animation: zoomIn 0.2s ease;
+        }
+
+        @keyframes zoomIn {
+            from { opacity: 0; transform: scale(0.96); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* DATE FILTER BAR & PAGINATION */
+        .date-filter-bar {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #F8FAFC;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 6px 12px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+
+        .date-filter-btn {
+            padding: 5px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            border: 1px solid var(--border);
+            background: #FFFFFF;
+            color: var(--text-main);
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .date-filter-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: #FEF2F2;
+        }
+
+        .date-filter-btn.active {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: #FFFFFF;
+            border-color: var(--primary);
+            box-shadow: 0 2px 8px var(--primary-glow);
+        }
+
+        .pagination-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 16px;
+            border-top: 1px solid var(--border);
+            background: #FFFFFF;
+            width: 100%;
+            box-sizing: border-box;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .pagination-info {
+            font-size: 12px;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .pagination-controls {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            flex-wrap: wrap;
+        }
+
+        .page-btn {
+            min-width: 28px;
+            height: 28px;
+            padding: 0 8px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--border);
+            background: #FFFFFF;
+            color: var(--text-main);
+            border-radius: 6px;
+            font-size: 11.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .page-btn:hover:not(:disabled) {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: #FEF2F2;
+        }
+
+        .page-btn.active {
+            background: var(--primary);
+            color: #FFFFFF;
+            border-color: var(--primary);
+            box-shadow: 0 2px 6px var(--primary-glow);
+        }
+
+        .page-btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            background: #F1F5F9;
+        }
+
+        /* COMPONENT HELPERS & ANIMATIONS */
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .date-filter-buttons {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .panel-actions-group {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .panel-controls-subrow {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .form-actions-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .table-scroll-hint {
+            display: none;
+            font-size: 12px;
+            color: var(--primary);
+            background: #FEF2F2;
+            border: 1px solid #FECDD3;
+            padding: 7px 12px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            align-items: center;
+            gap: 6px;
+            font-weight: 600;
+        }
+
+        /* ===================================================
+           RESPONSIVE DESIGN (TABLETS & MOBILE SMARTPHONES)
+           =================================================== */
+        @media (max-width: 1024px) {
+            header {
+                padding: 12px 20px;
+            }
+            .nav-tabs {
+                padding: 0 20px;
+            }
+            main {
+                padding: 20px 20px 60px 20px;
+            }
+        }
+
+        /* ===================================================
+           RESPONSIVE DESIGN (TABLETS & MOBILE SMARTPHONES)
+           =================================================== */
+        @media (max-width: 900px) {
+            /* Touch ergonomics */
+            html, body {
+                width: 100vw;
+                max-width: 100vw;
+                overflow-x: hidden;
+                -webkit-text-size-adjust: 100%;
+                touch-action: manipulation;
+            }
+
+            /* Header */
+            header {
+                padding: 12px 14px;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 12px;
+                position: static;
+                width: 100%;
+                max-width: 100vw;
+            }
+
+            .brand-group {
+                gap: 12px;
+                width: 100%;
+                align-items: center;
+            }
+
+            .rx-logo-title {
+                font-size: 24px;
+            }
+
+            .rx-logo-subtitle {
+                font-size: 10px;
+            }
+
+            .brand-divider {
+                display: none;
+            }
+
+            .brand-text h1 {
+                font-size: 15px;
+                line-height: 1.25;
+            }
+
+            .brand-text p {
+                font-size: 11px;
+                flex-wrap: wrap;
+                gap: 4px;
+            }
+
+            .badge-live {
+                font-size: 10px;
+                padding: 1px 6px;
+            }
+
+            .header-actions {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 8px;
+                width: 100%;
+                max-width: 100%;
+            }
+
+            .user-profile-wrapper {
+                width: 100%;
+                justify-content: space-between;
+                border-radius: 12px;
+                padding: 6px 12px;
+            }
+
+            .header-actions-divider {
+                display: none;
+            }
+
+            .header-actions .btn {
+                flex: 1 1 calc(50% - 8px);
+                min-width: 120px;
+                justify-content: center;
+                padding: 8px 10px;
+                font-size: 12px;
+                text-align: center;
+            }
+
+            .header-actions .btn-danger {
+                flex: 1 1 100%;
+            }
+
+            /* Native-App Horizontal Scroll Tabs */
+            .nav-tabs {
+                width: 100%;
+                max-width: 100vw;
+                padding: 0 12px;
+                margin-top: 10px;
+                overflow-x: auto;
+                overflow-y: hidden;
+                white-space: nowrap;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+                gap: 6px;
+            }
+
+            .nav-tabs::-webkit-scrollbar {
+                display: none;
+            }
+
+            .tab-btn {
+                flex: 0 0 auto;
+                padding: 10px 14px;
+                font-size: 13px;
+                white-space: nowrap;
+            }
+
+            /* Main Content Container */
+            main {
+                padding: 14px 10px 60px 10px;
+                width: 100%;
+                max-width: 100vw;
+                min-width: 0;
+                overflow-x: hidden;
+            }
+
+            /* KPI 2x2 Grid (Fills full width on mobile!) */
+            .kpi-container {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+                margin-bottom: 16px;
+                width: 100%;
+            }
+
+            .kpi-card {
+                padding: 12px;
+                gap: 10px;
+                border-radius: 14px;
+                width: 100%;
+                box-sizing: border-box;
+            }
+
+            .kpi-icon {
+                width: 36px;
+                height: 36px;
+                font-size: 16px;
+                border-radius: 10px;
+                flex-shrink: 0;
+            }
+
+            .kpi-info h4 {
+                font-size: 10px;
+                margin-bottom: 2px;
+                line-height: 1.2;
+            }
+
+            .kpi-info .kpi-number {
+                font-size: 17px;
+            }
+
+            /* Date Filter Toolbar */
+            .date-filter-bar {
+                flex-direction: column;
+                align-items: stretch;
+                padding: 12px;
+                gap: 10px;
+                width: 100%;
+                max-width: 100%;
+                box-sizing: border-box;
+            }
+
+            .date-filter-buttons {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 6px;
+                width: 100%;
+            }
+
+            .date-filter-btn {
+                flex: 1 1 calc(50% - 6px);
+                justify-content: center;
+                padding: 8px 10px;
+                font-size: 12px;
+                text-align: center;
+            }
+
+            #prevDatePickerContainer {
+                width: 100%;
+                display: flex;
+                flex-wrap: wrap;
+                gap: 6px;
+            }
+
+            #prevDatePickerContainer input {
+                flex: 1 1 100%;
+                width: 100% !important;
+            }
+
+            #prevDatePickerContainer .date-filter-btn {
+                flex: 1 1 100%;
+            }
+
+            .date-filter-status {
+                margin-left: 0 !important;
+                width: 100%;
+                text-align: center;
+                padding-top: 8px;
+                border-top: 1px dashed var(--border);
+                font-size: 12px;
+            }
+
+            /* Panels */
+            .panel {
+                padding: 14px 12px;
+                border-radius: 14px;
+                margin-bottom: 16px;
+                width: 100%;
+                max-width: 100%;
+                box-sizing: border-box;
+                min-width: 0;
+                overflow: hidden;
+            }
+
+            .panel-header {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 12px;
+                margin-bottom: 14px;
+                width: 100%;
+            }
+
+            .panel-title {
+                font-size: 16px;
+                flex-wrap: wrap;
+                gap: 8px;
+            }
+
+            .panel-actions-group {
+                width: 100%;
+                max-width: 100%;
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .panel-actions-group > .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .search-box {
+                min-width: 0;
+                width: 100%;
+                max-width: 100%;
+            }
+
+            .panel-controls-subrow {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 8px;
+                width: 100%;
+                align-items: center;
+            }
+
+            .panel-controls-subrow .form-control {
+                flex: 1 1 calc(50% - 8px);
+                min-width: 110px;
+            }
+
+            .panel-controls-subrow .btn {
+                flex: 1 1 calc(50% - 8px);
+                justify-content: center;
+            }
+
+            /* Scroll Hints for Tables */
+            .table-scroll-hint {
+                display: flex;
+            }
+
+            .table-responsive {
+                border-radius: 10px;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+                width: 100%;
+                max-width: 100%;
+                min-width: 0;
+            }
+
+            th, td {
+                padding: 10px 12px;
+                font-size: 12px;
+            }
+
+            /* Form grids */
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 12px;
+                width: 100%;
+            }
+
+            .form-actions-group {
+                flex-direction: column;
+                width: 100%;
+                gap: 8px;
+            }
+
+            .form-actions-group .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            /* Mobile input sizing (prevents iOS auto-zoom) */
+            .form-control {
+                font-size: 15px;
+            }
+
+            /* Pagination */
+            .pagination-bar {
+                flex-direction: column;
+                align-items: center;
+                gap: 12px;
+                padding: 12px;
+                text-align: center;
+                width: 100%;
+            }
+
+            .pagination-info {
+                font-size: 12px;
+            }
+
+            .pagination-controls {
+                justify-content: center;
+                width: 100%;
+            }
+
+            .page-btn {
+                min-width: 32px;
+                height: 32px;
+                padding: 0 6px;
+                font-size: 11px;
+            }
+
+            /* Modals */
+            .modal-card {
+                padding: 22px 16px;
+                width: 92%;
+                max-width: 360px;
+                border-radius: 16px;
+            }
+
+            /* Toasts */
+            #toastContainer {
+                bottom: 14px;
+                left: 12px;
+                right: 12px;
+            }
+
+            .toast {
+                width: 100%;
+                justify-content: center;
+                font-size: 12.5px;
+                padding: 11px 14px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header-actions .btn {
+                flex: 1 1 100%;
+            }
+
+            .date-filter-btn {
+                flex: 1 1 100%;
+            }
+
+            .panel-controls-subrow .form-control,
+            .panel-controls-subrow .btn {
+                flex: 1 1 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- AUTH LOGIN OVERLAY -->
+    <div id="loginOverlay" class="modal-overlay">
+        <div class="modal-card">
+            <div style="text-align: center; margin-bottom: 24px;">
+                <div class="robotex-logo-box" style="align-items: center; margin-bottom: 12px;">
+                    <span class="rx-logo-title" style="font-size: 38px;">robotex</span>
+                    <span class="rx-logo-subtitle" style="font-size: 13px; justify-content: center;">INDIA <span class="rx-year">2026</span></span>
+                </div>
+                <h2 style="font-family: 'Outfit', sans-serif; font-size: 18px; font-weight: 800; color: var(--text-main); margin-top: 6px;">Attendance Monitoring Portal</h2>
+                <p style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">Sign in with your management credentials</p>
+            </div>
+
+            <form id="loginForm" onsubmit="event.preventDefault(); handleLogin(event); return false;">
+                <div class="form-group" style="margin-bottom: 16px;">
+                    <label>Username</label>
+                    <input type="text" id="loginUsername" class="form-control" placeholder="admin" required autocomplete="username" onkeydown="if(event.key==='Enter'){event.preventDefault();handleLogin(event);}">
+                </div>
+                <div class="form-group" style="margin-bottom: 24px;">
+                    <label>Password</label>
+                    <input type="password" id="loginPassword" class="form-control" placeholder="••••••••" required autocomplete="current-password" onkeydown="if(event.key==='Enter'){event.preventDefault();handleLogin(event);}">
+                </div>
+                <button type="button" id="loginSubmitBtn" onclick="handleLogin(event)" class="btn btn-primary" style="width: 100%; justify-content: center; padding: 12px; font-size: 14px;">
+                    🔒 Sign In to Dashboard
+                </button>
+            </form>
+            <div id="loginError" style="margin-top: 14px; color: var(--danger); font-size: 12px; text-align: center; display: none;"></div>
+        </div>
+    </div>
+
+    <!-- MAIN DASHBOARD -->
+    <header>
+        <div class="brand-group">
+            <div class="robotex-logo-box">
+                <span class="rx-logo-title">robotex</span>
+                <span class="rx-logo-subtitle">INDIA <span class="rx-year">2026</span></span>
+            </div>
+            <div class="brand-divider"></div>
+            <div class="brand-text">
+                <h1>Attendance & Work Hours System</h1>
+                <p>Field Trainers & Multi-Center Monitoring <span class="badge-live">AWS Cloud 24/7 Live</span></p>
+            </div>
+        </div>
+        <div class="header-actions">
+            <div class="user-profile-wrapper">
+                <div id="userBadgeDisplay" class="user-badge-pill" title="Logged-in user profile">
+                    <span class="user-badge-avatar">👤</span>
+                    <span id="currentUserNameDisplay" class="user-badge-name">Admin</span>
+                    <span id="currentUserRoleDisplay" class="user-badge-role-tag">ADMIN</span>
+                </div>
+                <button type="button" id="btnChangePassword" class="btn btn-pwd" onclick="openChangePasswordModal()" title="Change Account Password">
+                    <span class="btn-icon">🔑</span>
+                    <span>Change Password</span>
+                </button>
+            </div>
+            <div class="header-actions-divider"></div>
+            <button id="btnHeaderSyncSheet" class="btn btn-sheet btn-compact" onclick="syncGoogleSheetTrainers()" title="Pulls official trainer full names from Google Sheet">
+                <span>📋</span> <span>Sync Google Sheet</span>
+            </button>
+            <button id="btnSyncWhatsApp" class="btn btn-primary btn-compact" onclick="syncWhatsAppMessages()" title="Sync WhatsApp Group Attendance">
+                <span id="syncSpinner" style="display: inline-block;">🔄</span> <span>Sync WhatsApp Group</span>
+            </button>
+            <button class="btn btn-outline btn-compact" onclick="switchTab('reportsTab')" title="View and Export Attendance Reports">
+                <span>📥</span> <span>Reports</span>
+            </button>
+            <a href="/docs" target="_blank" class="btn btn-outline btn-compact" title="Open Interactive API Documentation">
+                <span>📚</span> <span>Swagger</span>
+            </a>
+            <button class="btn btn-danger btn-compact" onclick="handleLogout()" title="Log out from dashboard">
+                <span>🚪</span> <span>Logout</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- TABS NAVIGATION -->
+    <div class="nav-tabs">
+        <button class="tab-btn active" onclick="switchTab('attendanceTab')">📊 Live Attendance Records</button>
+        <button class="tab-btn" onclick="switchTab('trainersTab')">👥 Field Trainers Directory</button>
+        <button class="tab-btn" onclick="switchTab('settingsTab')">⚙️ Email & System Settings</button>
+        <button class="tab-btn" onclick="switchTab('reportsTab')">📥 Export & Saturday Reports</button>
+    </div>
+
+    <main>
+        <!-- TAB 1: LIVE ATTENDANCE & SUMMARY -->
+        <div id="attendanceTab" class="tab-content active">
+            <div class="kpi-container">
+                <div class="kpi-card">
+                    <div class="kpi-icon">👥</div>
+                    <div class="kpi-info">
+                        <h4>Active Trainers Today</h4>
+                        <div class="kpi-number" id="kpiActiveTrainers">0</div>
+                    </div>
+                </div>
+                <div class="kpi-card royal">
+                    <div class="kpi-icon">⏱️</div>
+                    <div class="kpi-info">
+                        <h4>Total Hours Delivered</h4>
+                        <div class="kpi-number" id="kpiTotalHours">0.0h</div>
+                    </div>
+                </div>
+                <div class="kpi-card emerald">
+                    <div class="kpi-icon">✅</div>
+                    <div class="kpi-info">
+                        <h4>Completed Shifts</h4>
+                        <div class="kpi-number" id="kpiCompletedShifts">0</div>
+                    </div>
+                </div>
+                <div class="kpi-card amber">
+                    <div class="kpi-icon">⚠️</div>
+                    <div class="kpi-info">
+                        <h4>Missing Logouts</h4>
+                        <div class="kpi-number" id="kpiMissingLogouts">0</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DATE FILTER TOOLBAR -->
+            <div class="date-filter-bar">
+                <span class="date-filter-label" style="font-size: 13px; font-weight: 700; color: #1E293B; display: flex; align-items: center; gap: 6px;">
+                    📅 Filter by Date:
+                </span>
+                <div class="date-filter-buttons">
+                    <button id="btnFilterToday" class="date-filter-btn active" onclick="selectDateFilter('TODAY')">
+                        🟢 Today (<span id="lblTodayDate">...</span>)
+                    </button>
+                    <button id="btnFilterPrev" class="date-filter-btn" onclick="togglePrevDatePicker()">
+                        📅 View Previous Date
+                    </button>
+                    <div id="prevDatePickerContainer" style="display: none; align-items: center; gap: 8px;">
+                        <input type="date" id="attendanceDatePicker" class="form-control" style="width: 145px; padding: 6px 10px; font-size: 12px;" onchange="onCustomDateSelected(this.value)">
+                        <button class="date-filter-btn" onclick="selectDateFilter('TODAY')" style="color: var(--primary);">✕ Back to Today</button>
+                    </div>
+                    <button id="btnFilterAll" class="date-filter-btn" onclick="selectDateFilter('ALL')">
+                        📂 All Historical Dates
+                    </button>
+                </div>
+                <div class="date-filter-status" style="margin-left: auto; font-size: 12px; color: var(--text-muted); font-weight: 600;">
+                    Currently Viewing: <span id="lblActiveDateDisplay" style="color: var(--primary-dark); font-weight: 800;">Today's Live Records</span>
+                </div>
+            </div>
+
+            <div class="table-card">
+                <div class="table-card-header">
+                    <div class="panel-header" style="margin-bottom: 0;">
+                        <div class="panel-title" style="font-size: 15px;">
+                            <span>📋 Daily Attendance & Geo-Verification Logs</span>
+                            <span id="attendanceBadgeCount" style="font-size: 11px; background: #FEF2F2; color: #C9182B; border: 1px solid #FECDD3; font-weight: 700; padding: 2px 8px; border-radius: 10px;">0 Records</span>
+                        </div>
+                        <div class="panel-actions-group">
+                            <div class="search-box" style="position: relative; display: flex; align-items: center;">
+                                <span class="search-icon">🔍</span>
+                                <input type="search" id="attendanceSearchInput" name="search_filter_no_autofill_2026" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-form-type="other" placeholder="Search trainer, mobile, locality..." oninput="onSearchInputChanged(this.value)">
+                                <button type="button" id="btnClearSearch" onclick="clearSearchInput()" style="display: none; position: absolute; right: 10px; background: none; border: none; font-size: 14px; cursor: pointer; color: #94A3B8; padding: 4px;" title="Clear Search">✕</button>
+                            </div>
+                            <div class="panel-controls-subrow">
+                                <select id="attendanceStatusFilter" class="form-control" style="width: 135px; padding: 5px 8px; font-size: 11.5px;" onchange="filterAttendanceTable()">
+                                    <option value="ALL">All Statuses</option>
+                                    <option value="PRESENT">Completed Shift</option>
+                                    <option value="MISSING_LOGOUT">Missing Logout</option>
+                                    <option value="IRREGULAR">Irregular</option>
+                                </select>
+                                <div style="display: flex; align-items: center; gap: 4px;">
+                                    <span style="font-size: 11px; color: var(--text-muted); font-weight: 600;">Rows:</span>
+                                    <select id="pageSizeSelect" class="form-control" style="width: 70px; padding: 5px 6px; font-size: 11.5px;" onchange="changePageSize(this.value)">
+                                        <option value="10" selected>10</option>
+                                        <option value="25">25</option>
+                                        <option value="50">50</option>
+                                        <option value="ALL">All</option>
+                                    </select>
+                                </div>
+                                <button id="btnOpenManualModal" class="btn btn-primary" onclick="openManualAttendanceModal()" style="padding: 5px 12px; font-size: 11.5px; display: inline-flex; align-items: center; gap: 5px;">
+                                    <span>✍️</span> Add Manual Attendance
+                                </button>
+                                <button id="btnTableSync" class="btn btn-outline" onclick="syncWhatsAppMessages()" style="padding: 5px 10px; font-size: 11.5px;">
+                                    <span>🔄</span> Sync WhatsApp
+                                </button>
+                                <button class="btn btn-outline" onclick="fetchAttendance()" style="padding: 5px 10px; font-size: 11.5px;">Refresh</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="table-scroll-container table-responsive">
+                    <table id="attendanceTable" class="enterprise-table">
+                        <colgroup>
+                            <col style="width: 160px;"> <!-- Trainer Name -->
+                            <col style="width: 130px;"> <!-- Mobile Number -->
+                            <col style="width: 95px;">  <!-- Date -->
+                            <col style="width: 180px;"> <!-- Login Location -->
+                            <col style="width: 180px;"> <!-- Logout Location -->
+                            <col style="width: 95px;">  <!-- Login Time -->
+                            <col style="width: 95px;">  <!-- Logout Time -->
+                            <col style="width: 95px;">  <!-- Work Hours -->
+                            <col style="width: 125px;"> <!-- Source / Verification -->
+                            <col style="width: 180px;"> <!-- Remarks -->
+                            <col style="width: 125px;"> <!-- Actions -->
+                        </colgroup>
+                        <thead>
+                            <tr>
+                                <th>Trainer Name</th>
+                                <th style="text-align: center;">Mobile Number</th>
+                                <th style="text-align: center;">Date</th>
+                                <th>Login Location</th>
+                                <th>Logout Location</th>
+                                <th style="text-align: center;">Login Time</th>
+                                <th style="text-align: center;">Logout Time</th>
+                                <th style="text-align: center;">Work Hours</th>
+                                <th style="text-align: center;">Source / Verification</th>
+                                <th>Remarks</th>
+                                <th style="text-align: right;">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="attendanceTableBody">
+                            <tr><td colspan="11" style="text-align: center; padding: 30px; color: var(--text-muted);">Loading live records from AWS Cloud...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- ALWAYS-VISIBLE PINNED FOOTER -->
+                <div class="table-card-footer pagination-bar" id="attendancePaginationBar">
+                    <div class="pagination-info" id="paginationSummary">
+                        Showing 0 to 0 of 0 records
+                    </div>
+                    <div class="pagination-controls" id="paginationControls">
+                        <!-- Rendered dynamically -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 2: FIELD TRAINERS DIRECTORY -->
+        <div id="trainersTab" class="tab-content">
+            <div class="panel">
+                <div class="panel-header">
+                    <div class="panel-title">
+                        <span>👥 Manage Field Trainers Directory</span>
+                        <span id="trainersCountBadge" style="font-size: 12px; background: #FEF2F2; color: #C9182B; border: 1px solid #FECDD3; font-weight: 700; padding: 3px 10px; border-radius: 12px;">0 Trainers</span>
+                    </div>
+                    <div class="panel-actions-group">
+                        <button id="btnSyncSheet" class="btn btn-sheet" onclick="syncGoogleSheetTrainers()">
+                            <span>📋</span> Sync Google Sheet Responses
+                        </button>
+                        <button class="btn btn-outline" onclick="exportTrainersList()">📊 Export (.xlsx)</button>
+                        <button class="btn btn-primary" onclick="resetTrainerForm()">➕ Add New Trainer</button>
+                    </div>
+                </div>
+
+                <div style="background: #F8FAFC; border: 1px solid var(--border); border-radius: 14px; padding: 20px; margin-bottom: 24px;">
+                    <h4 id="trainerFormTitle" style="font-size: 14px; font-weight: 700; color: var(--text-main); margin-bottom: 16px;">➕ Register / Edit Trainer</h4>
+                    <input type="hidden" id="trId">
+                    <div class="form-grid" style="margin-bottom: 16px;">
+                        <div class="form-group">
+                            <label>Full Official Name</label>
+                            <input type="text" id="trName" class="form-control" placeholder="e.g. Gaurav Kale Robotex India">
+                        </div>
+                        <div class="form-group">
+                            <label>Mobile Number (with country code e.g. 91...)</label>
+                            <input type="text" id="trPhone" class="form-control" placeholder="e.g. 919146540162">
+                        </div>
+                        <div class="form-group">
+                            <label>Role / Designation</label>
+                            <select id="trRole" class="form-control">
+                                <option value="Official Trainer">Official Trainer (Locked)</option>
+                                <option value="Trainer">Field Trainer</option>
+                                <option value="Senior Trainer">Senior Trainer</option>
+                                <option value="Lead / Management">Lead / Management</option>
+                                <option value="Operations">Operations Coordinator</option>
+                                <option value="HR">Human Resources</option>
+                                <option value="New Trainer">New Trainer</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Status</label>
+                            <select id="trActive" class="form-control">
+                                <option value="YES">Active</option>
+                                <option value="NO">Inactive</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-actions-group" style="display: flex; gap: 10px;">
+                        <button class="btn btn-success" onclick="saveTrainer()">💾 Save Trainer</button>
+                        <button class="btn btn-outline" onclick="resetTrainerForm()">Clear Form</button>
+                    </div>
+                    <p style="font-size: 12px; color: var(--text-muted); margin-top: 12px;">
+                        🔒 <em>Note: Once a trainer's Official Name is mapped from the Google Form/Sheet, incoming WhatsApp messages will <strong>never overwrite</strong> their name in the database.</em>
+                    </p>
+                </div>
+
+                <div class="table-scroll-hint"><span>↔️</span> <span>Swipe table horizontally to view all fields & actions</span></div>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Official Name</th>
+                                <th>WhatsApp Mobile Number</th>
+                                <th>Role / Status</th>
+                                <th>State</th>
+                                <th style="text-align: right;">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="trainersTableBody">
+                            <tr><td colspan="5" style="text-align: center; padding: 20px;">Loading trainers directory...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 3: SETTINGS -->
+        <div id="settingsTab" class="tab-content">
+            <div class="panel">
+                <div class="panel-title" style="margin-bottom: 20px;">⚙️ Automation, Email & WhatsApp Group Settings</div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>SMTP Host</label>
+                        <input type="text" id="cfgSmtpHost" class="form-control" placeholder="smtp.gmail.com">
+                    </div>
+                    <div class="form-group">
+                        <label>SMTP Port</label>
+                        <input type="number" id="cfgSmtpPort" class="form-control" placeholder="587">
+                    </div>
+                    <div class="form-group">
+                        <label>Sender Email</label>
+                        <input type="email" id="cfgSenderEmail" class="form-control" placeholder="bot@robotex.in">
+                    </div>
+                    <div class="form-group">
+                        <label>SMTP Username</label>
+                        <input type="text" id="cfgSmtpUser" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label>SMTP Password / App Password</label>
+                        <input type="password" id="cfgSmtpPass" class="form-control" placeholder="Leave empty to keep current">
+                    </div>
+                    <div class="form-group">
+                        <label>Report Recipient Emails (Comma separated)</label>
+                        <input type="text" id="cfgRecipients" class="form-control" placeholder="manager@robotex.in, hr@robotex.in">
+                    </div>
+                    <div class="form-group">
+                        <label>Designated WhatsApp Group</label>
+                        <input type="text" id="cfgWhatsappGroup" class="form-control" value="Robotex India Trainers" readonly style="background: #F1F5F9; color: #475569;">
+                    </div>
+                    <div class="form-group">
+                        <label>Admin Dashboard Password</label>
+                        <input type="password" id="cfgAdminPass" class="form-control" placeholder="Change dashboard password">
+                    </div>
+                </div>
+                <div class="form-actions-group" style="display: flex; gap: 12px; margin-top: 10px;">
+                    <button class="btn btn-primary" onclick="saveSettings()">💾 Save Settings</button>
+                    <button class="btn btn-outline" onclick="openTestEmailModal()">✉️ Send Test Email</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 4: REPORTS -->
+        <div id="reportsTab" class="tab-content">
+            <div class="panel">
+                <div class="panel-title" style="margin-bottom: 8px;">📥 Export & Dispatch Multi-Sheet Attendance Reports</div>
+                <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 20px;">
+                    Export multi-sheet Excel reports with individual tabs for each day (Monday, Tuesday, etc.) or email executive summaries.
+                </p>
+
+                <!-- REPORT PERIOD SELECTION -->
+                <div style="background: #F8FAFC; border: 1px solid var(--border); border-radius: 14px; padding: 20px; margin-bottom: 22px;">
+                    <label style="font-size: 13px; font-weight: 700; color: var(--text-main); display: block; margin-bottom: 12px;">
+                        1. Select Report Period Type:
+                    </label>
+                    <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px;">
+                        <label style="display: inline-flex; align-items: center; gap: 8px; background: #FFFFFF; border: 1px solid var(--border); border-radius: 10px; padding: 10px 16px; cursor: pointer; font-size: 13px; font-weight: 600; flex: 1 1 calc(50% - 10px); min-width: 140px;">
+                            <input type="radio" name="repType" value="week" checked onchange="updateReportControls()">
+                            <span>📆 Weekly Report</span>
+                        </label>
+                        <label style="display: inline-flex; align-items: center; gap: 8px; background: #FFFFFF; border: 1px solid var(--border); border-radius: 10px; padding: 10px 16px; cursor: pointer; font-size: 13px; font-weight: 600; flex: 1 1 calc(50% - 10px); min-width: 140px;">
+                            <input type="radio" name="repType" value="day" onchange="updateReportControls()">
+                            <span>📅 Single Day Report</span>
+                        </label>
+                        <label style="display: inline-flex; align-items: center; gap: 8px; background: #FFFFFF; border: 1px solid var(--border); border-radius: 10px; padding: 10px 16px; cursor: pointer; font-size: 13px; font-weight: 600; flex: 1 1 calc(50% - 10px); min-width: 140px;">
+                            <input type="radio" name="repType" value="month" onchange="updateReportControls()">
+                            <span>🗓️ Monthly Report</span>
+                        </label>
+                        <label style="display: inline-flex; align-items: center; gap: 8px; background: #FFFFFF; border: 1px solid var(--border); border-radius: 10px; padding: 10px 16px; cursor: pointer; font-size: 13px; font-weight: 600; flex: 1 1 calc(50% - 10px); min-width: 140px;">
+                            <input type="radio" name="repType" value="custom" onchange="updateReportControls()">
+                            <span>⚙️ Custom Range</span>
+                        </label>
+                    </div>
+
+                    <!-- DYNAMIC INPUT FOR WEEK -->
+                    <div id="repWeekGroup" style="display: block;">
+                        <label style="font-size: 12px; font-weight: 700; color: var(--text-body); text-transform: uppercase; margin-bottom: 6px; display: block;">
+                            Select any day in the target week:
+                        </label>
+                        <input type="date" id="repWeekTargetDate" class="form-control" style="max-width: 280px;" onchange="onWeekTargetChanged(this.value)">
+                    </div>
+
+                    <!-- DYNAMIC INPUT FOR SINGLE DAY -->
+                    <div id="repDayGroup" style="display: none;">
+                        <label style="font-size: 12px; font-weight: 700; color: var(--text-body); text-transform: uppercase; margin-bottom: 6px; display: block;">
+                            Select Day:
+                        </label>
+                        <input type="date" id="repSingleDate" class="form-control" style="max-width: 280px;" onchange="updateReportPreview()">
+                    </div>
+
+                    <!-- DYNAMIC INPUT FOR MONTH -->
+                    <div id="repMonthGroup" style="display: none;">
+                        <label style="font-size: 12px; font-weight: 700; color: var(--text-body); text-transform: uppercase; margin-bottom: 6px; display: block;">
+                            Select Month & Year:
+                        </label>
+                        <input type="month" id="repMonthPicker" class="form-control" style="max-width: 280px;" onchange="updateReportPreview()">
+                    </div>
+
+                    <!-- DYNAMIC INPUT FOR CUSTOM RANGE -->
+                    <div id="repCustomGroup" style="display: none;">
+                        <div class="form-grid" style="max-width: 500px; margin-bottom: 0;">
+                            <div class="form-group">
+                                <label>Start Date</label>
+                                <input type="date" id="repStartDate" class="form-control" onchange="updateReportPreview()">
+                            </div>
+                            <div class="form-group">
+                                <label>End Date</label>
+                                <input type="date" id="repEndDate" class="form-control" onchange="updateReportPreview()">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- LIVE PREVIEW BADGE -->
+                    <div id="repPreviewBadge" style="margin-top: 16px; background: #EFF6FF; border: 1px solid #BFDBFE; border-radius: 10px; padding: 12px 16px; font-size: 12.5px; color: #1E3A8A; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
+                        <div>
+                            <b>📄 Output File Name:</b> <span id="repFileNamePreview" style="font-weight: 800; color: var(--primary-dark);">...</span>
+                        </div>
+                        <div style="font-size: 12px; color: var(--text-muted);">
+                            <b>Period:</b> <span id="repPeriodPreview">...</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="background: #F0FDF4; border: 1px solid #BBF7D0; border-radius: 10px; padding: 12px 16px; margin-bottom: 20px; font-size: 12.5px; color: #166534;">
+                    💡 <b>Excel Structure:</b> The exported file will feature a master <b>Summary Sheet</b> plus dedicated sheets for every day (e.g. <b>Monday</b>, <b>Tuesday</b>, etc.) with verified OCR work hours.
+                </div>
+
+                <div class="form-actions-group" style="display: flex; gap: 12px;">
+                    <button class="btn btn-primary" onclick="downloadCustomReport()" style="padding: 10px 20px; font-size: 14px;">
+                        <span>📊</span> Download Excel (.xlsx)
+                    </button>
+                    <button class="btn btn-sheet" onclick="triggerEmailDispatch()" style="padding: 10px 20px; font-size: 14px;">
+                        <span>✉️</span> Email Report to Management
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- TEST EMAIL MODAL -->
+    <div id="testEmailModal" class="modal-overlay" style="display: none;">
+        <div class="modal-card">
+            <h3 style="font-family: 'Outfit', sans-serif; font-size: 18px; font-weight: 700; color: var(--text-main); margin-bottom: 8px;">Send Test Email</h3>
+            <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 20px;">Verify your SMTP configuration by sending a test message.</p>
+            <div class="form-group" style="margin-bottom: 20px;">
+                <label>Recipient Email Address</label>
+                <input type="email" id="testEmailInput" class="form-control" placeholder="your-email@company.com">
+            </div>
+            <div style="display: flex; gap: 10px; justify-content: flex-end;">
+                <button class="btn btn-outline" onclick="closeTestEmailModal()">Cancel</button>
+                <button id="sendTestEmailBtn" class="btn btn-primary" onclick="sendTestEmailAction()">Send Test</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MANUAL ATTENDANCE MODAL -->
+    <div id="manualAttendanceModal" class="modal-overlay" style="display: none;">
+        <div class="modal-card" style="max-width: 540px; width: 95%;">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px;">
+                <div>
+                    <h3 style="font-family: 'Outfit', sans-serif; font-size: 20px; font-weight: 800; color: var(--text-main);">✍️ Add Manual Attendance</h3>
+                    <p style="font-size: 12.5px; color: var(--text-muted); margin-top: 2px;">For field trainers with damaged/lost phones or connectivity failure.</p>
+                </div>
+                <button type="button" onclick="closeManualAttendanceModal()" style="background: none; border: none; font-size: 20px; cursor: pointer; color: #94A3B8;">✕</button>
+            </div>
+
+            <div class="form-grid" style="grid-template-columns: 1fr; gap: 12px; margin-bottom: 12px;">
+                <div class="form-group">
+                    <label>Field Trainer *</label>
+                    <select id="manTrainerId" class="form-control" required>
+                        <option value="">-- Select Field Trainer --</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-grid" style="grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px;">
+                <div class="form-group">
+                    <label>Attendance Date *</label>
+                    <input type="date" id="manDate" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>Operational Reason *</label>
+                    <select id="manReason" class="form-control" required>
+                        <option value="PHONE_DAMAGED">📱 Phone Damaged / Broken Screen</option>
+                        <option value="PHONE_LOST">🔍 Phone Lost / Stolen</option>
+                        <option value="NO_NETWORK">📶 No Network / Connectivity Failure</option>
+                        <option value="OTHER">⚙️ Other Operational Reason</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-grid" style="grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px;">
+                <div class="form-group">
+                    <label>Login Time (HH:MM)</label>
+                    <input type="time" id="manLoginTime" class="form-control" value="">
+                </div>
+                <div class="form-group">
+                    <label>Logout Time (HH:MM)</label>
+                    <input type="time" id="manLogoutTime" class="form-control" value="">
+                </div>
+            </div>
+
+            <div class="form-grid" style="grid-template-columns: 1fr; gap: 12px; margin-bottom: 12px;">
+                <div class="form-group">
+                    <label>Authorized / Approved By *</label>
+                    <select id="manApprovedBy" class="form-control" required>
+                        <option value="">-- Select Approver (Manager / Admin) --</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Justification Remark * (min 10 characters)</label>
+                    <textarea id="manRemark" class="form-control" rows="3" placeholder="Provide detailed verification reason (e.g. Field supervisor confirmed trainer conducted session on site)..." minlength="10" required></textarea>
+                </div>
+            </div>
+
+            <div id="manOverwriteContainer" style="display: none; background: #FEF3C7; border: 1px solid #FCD34D; border-radius: 8px; padding: 10px 14px; margin-bottom: 12px;">
+                <label style="display: flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 700; color: #92400E; cursor: pointer; text-transform: none;">
+                    <input type="checkbox" id="manOverwrite">
+                    <span>⚠️ Record exists for this trainer on this date. Confirm Overwrite?</span>
+                </label>
+            </div>
+
+            <div id="manError" style="display: none; background: #FEF2F2; color: #B91C1C; border: 1px solid #FECACA; padding: 10px 14px; border-radius: 8px; font-size: 12.5px; font-weight: 600; margin-bottom: 14px;"></div>
+
+            <div style="display: flex; gap: 10px; justify-content: flex-end;">
+                <button type="button" class="btn btn-outline" onclick="closeManualAttendanceModal()">Cancel</button>
+                <button type="button" id="manSubmitBtn" class="btn btn-primary" onclick="submitManualAttendance()">💾 Submit Manual Attendance</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- EDIT REMARK MODAL -->
+    <div id="editRemarkModal" class="modal-overlay" style="display: none;">
+        <div class="modal-card" style="max-width: 440px; width: 92%;">
+            <h3 style="font-family: 'Outfit', sans-serif; font-size: 18px; font-weight: 700; color: var(--text-main); margin-bottom: 4px;">✏️ Edit Attendance Remark</h3>
+            <p id="editRemarkSub" style="font-size: 12.5px; color: var(--text-muted); margin-bottom: 16px;">Updating record remark...</p>
+            <input type="hidden" id="editRemarkAttId">
+            <div class="form-group" style="margin-bottom: 16px;">
+                <label>Operational Remark (min 10 characters)</label>
+                <textarea id="editRemarkText" class="form-control" rows="4" placeholder="Enter updated operational remark..." minlength="10" required></textarea>
+            </div>
+            <div id="editRemarkError" style="display: none; background: #FEF2F2; color: #B91C1C; border: 1px solid #FECACA; padding: 8px 12px; border-radius: 8px; font-size: 12px; font-weight: 600; margin-bottom: 14px;"></div>
+            <div style="display: flex; gap: 10px; justify-content: flex-end;">
+                <button type="button" class="btn btn-outline" onclick="closeEditRemarkModal()">Cancel</button>
+                <button type="button" id="editRemarkSubmitBtn" class="btn btn-primary" onclick="submitEditRemark()">Save Remark</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- VOID ATTENDANCE MODAL -->
+    <div id="voidModal" class="modal-overlay" style="display: none;">
+        <div class="modal-card" style="max-width: 440px; width: 92%;">
+            <h3 style="font-family: 'Outfit', sans-serif; font-size: 18px; font-weight: 700; color: #DC2626; margin-bottom: 4px;">🚫 Void Attendance Record</h3>
+            <p id="voidSub" style="font-size: 12.5px; color: var(--text-muted); margin-bottom: 12px;">Voiding attendance entry...</p>
+            <div style="background: #FEF2F2; border: 1px solid #FECACA; border-radius: 8px; padding: 10px 12px; font-size: 12px; color: #991B1B; margin-bottom: 16px;">
+                ⚠️ <b>Notice:</b> This record will NOT be deleted. Its work hours will be set to <b>0.0 hrs</b>, status set to <b>VOIDED</b>, and an immutable audit trail will be logged.
+            </div>
+            <input type="hidden" id="voidAttId">
+            <div class="form-group" style="margin-bottom: 16px;">
+                <label>Void Reason *</label>
+                <textarea id="voidReasonText" class="form-control" rows="3" placeholder="Explain why this entry is being voided (e.g. Duplicate test entry)..." required></textarea>
+            </div>
+            <div id="voidError" style="display: none; background: #FEF2F2; color: #B91C1C; border: 1px solid #FECACA; padding: 8px 12px; border-radius: 8px; font-size: 12px; font-weight: 600; margin-bottom: 14px;"></div>
+            <div style="display: flex; gap: 10px; justify-content: flex-end;">
+                <button type="button" class="btn btn-outline" onclick="closeVoidModal()">Cancel</button>
+                <button type="button" id="voidSubmitBtn" class="btn btn-danger" onclick="submitVoid()">Confirm Void</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CHANGE PASSWORD MODAL -->
+    <div id="changePasswordModal" class="modal-overlay" style="display: none;" onclick="if(event.target===this && !(currentUser && currentUser.must_change_password)) closeChangePasswordModal();">
+        <div class="modal-card" style="max-width: 440px; width: 92%;">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px;">
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <div style="width: 40px; height: 40px; border-radius: 10px; background: #FEF2F2; display: flex; align-items: center; justify-content: center; font-size: 20px; color: var(--primary);">
+                        🔐
+                    </div>
+                    <div>
+                        <h3 style="font-family: 'Outfit', sans-serif; font-size: 18px; font-weight: 800; color: var(--text-main); line-height: 1.2;">Change Password</h3>
+                        <p style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">Update your account credentials</p>
+                    </div>
+                </div>
+                <button type="button" id="changePasswordCloseBtn" onclick="closeChangePasswordModal()" style="background: none; border: none; font-size: 20px; cursor: pointer; color: #94A3B8; padding: 4px; line-height: 1;">✕</button>
+            </div>
+
+            <div id="changePasswordNotice" style="display: none; background: #FFFBEB; border: 1px solid #FCD34D; color: #92400E; padding: 10px 14px; border-radius: 10px; font-size: 12.5px; margin-bottom: 16px; font-weight: 500;">
+                ⚠️ <strong>Temporary Password:</strong> Please update your password to continue accessing the dashboard.
+            </div>
+
+            <form id="changePasswordForm" onsubmit="event.preventDefault(); submitChangePassword(event); return false;">
+                <div class="form-group" style="margin-bottom: 14px;">
+                    <label for="currentPasswordInput" style="font-size: 12.5px; font-weight: 700; color: #374151; margin-bottom: 6px; display: block;">Current Password *</label>
+                    <div style="position: relative;">
+                        <input type="password" id="currentPasswordInput" class="form-control" placeholder="Enter current password" required autocomplete="current-password" style="width: 100%; padding-right: 42px;">
+                        <button type="button" onclick="togglePasswordVisibility('currentPasswordInput', this)" title="Show/Hide Password" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; color: #94A3B8; font-size: 14px; padding: 4px;" tabindex="-1">👁️</button>
+                    </div>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 14px;">
+                    <label for="newPasswordInput" style="font-size: 12.5px; font-weight: 700; color: #374151; margin-bottom: 6px; display: block;">New Password (min 8 chars) *</label>
+                    <div style="position: relative;">
+                        <input type="password" id="newPasswordInput" class="form-control" placeholder="Minimum 8 characters" minlength="8" required autocomplete="new-password" style="width: 100%; padding-right: 42px;">
+                        <button type="button" onclick="togglePasswordVisibility('newPasswordInput', this)" title="Show/Hide Password" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; color: #94A3B8; font-size: 14px; padding: 4px;" tabindex="-1">👁️</button>
+                    </div>
+                    <div style="font-size: 11px; color: var(--text-muted); margin-top: 4px;">Must be at least 10 characters long for security compliance.</div>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 16px;">
+                    <label for="confirmPasswordInput" style="font-size: 12.5px; font-weight: 700; color: #374151; margin-bottom: 6px; display: block;">Confirm New Password *</label>
+                    <div style="position: relative;">
+                        <input type="password" id="confirmPasswordInput" class="form-control" placeholder="Re-type new password" minlength="8" required autocomplete="new-password" style="width: 100%; padding-right: 42px;">
+                        <button type="button" onclick="togglePasswordVisibility('confirmPasswordInput', this)" title="Show/Hide Password" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; color: #94A3B8; font-size: 14px; padding: 4px;" tabindex="-1">👁️</button>
+                    </div>
+                </div>
+
+                <div id="changePasswordError" style="display: none; background: #FEF2F2; color: #B91C1C; border: 1px solid #FECACA; padding: 10px 14px; border-radius: 10px; font-size: 12.5px; margin-bottom: 16px; font-weight: 500;"></div>
+                <div id="changePasswordSuccess" style="display: none; background: #ECFDF5; color: #065F46; border: 1px solid #A7F3D0; padding: 10px 14px; border-radius: 10px; font-size: 12.5px; margin-bottom: 16px; font-weight: 600;"></div>
+
+                <div style="display: flex; gap: 10px; justify-content: flex-end; align-items: center; margin-top: 20px;">
+                    <button type="button" id="changePasswordCancelBtn" class="btn btn-outline" onclick="closeChangePasswordModal()">Cancel</button>
+                    <button type="submit" id="changePasswordSubmitBtn" class="btn btn-primary" style="padding: 9px 18px;">
+                        <span id="changePasswordSpinner" style="display: none; margin-right: 6px;">🔄</span>
+                        <span id="changePasswordSubmitText">Update Password</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATIONS -->
+    <div id="toastContainer"></div>
+
+    <script>
+        function showToast(msg, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            if (!container) return;
+            const toast = document.createElement('div');
+            toast.className = 'toast' + (type === 'error' ? ' toast-error' : (type === 'success' ? ' toast-success' : ''));
+            let displayMsg = msg;
+            if (type === 'success' && !displayMsg.startsWith('✅')) displayMsg = '✅ ' + displayMsg;
+            if (type === 'error' && !displayMsg.startsWith('❌') && !displayMsg.startsWith('⚠️')) displayMsg = '⚠️ ' + displayMsg;
+            toast.innerText = displayMsg;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 4000);
+        }
+
+        let currentUser = null;
+
+        function getAuthHeaders() {
+            const token = localStorage.getItem('robotex_auth_token') || '';
+            const headers = {
+                'Content-Type': 'application/json',
+                'X-Requested-With': 'XMLHttpRequest',
+                'X-CSRF-Token': '1'
+            };
+            if (token) {
+                headers['Authorization'] = 'Bearer ' + token;
+            }
+            return headers;
+        }
+
+        function updateUserDisplay() {
+            const nameEl = document.getElementById('currentUserNameDisplay');
+            const roleEl = document.getElementById('currentUserRoleDisplay');
+            if (nameEl && currentUser) nameEl.innerText = currentUser.full_name || currentUser.username;
+            if (roleEl && currentUser) roleEl.innerText = (currentUser.role || 'user').toUpperCase();
+
+            // If HR user, settings tab is admin only
+            const settingsBtn = document.querySelector('button[onclick*="settingsTab"]');
+            if (settingsBtn && currentUser && currentUser.role !== 'admin') {
+                settingsBtn.style.display = 'none';
+            } else if (settingsBtn) {
+                settingsBtn.style.display = '';
+            }
+        }
+
+        function openChangePasswordModal(isForced = false) {
+            const modal = document.getElementById('changePasswordModal');
+            if (!modal) return;
+            const form = document.getElementById('changePasswordForm');
+            if (form) form.reset();
+
+            const errDiv = document.getElementById('changePasswordError');
+            const successDiv = document.getElementById('changePasswordSuccess');
+            if (errDiv) { errDiv.style.display = 'none'; errDiv.innerText = ''; }
+            if (successDiv) { successDiv.style.display = 'none'; successDiv.innerText = ''; }
+
+            const noticeEl = document.getElementById('changePasswordNotice');
+            const cancelBtn = document.getElementById('changePasswordCancelBtn');
+            const closeBtn = document.getElementById('changePasswordCloseBtn');
+
+            if (isForced) {
+                if (noticeEl) noticeEl.style.display = 'block';
+                if (cancelBtn) cancelBtn.style.display = 'none';
+                if (closeBtn) closeBtn.style.display = 'none';
+            } else {
+                if (noticeEl) noticeEl.style.display = 'none';
+                if (cancelBtn) cancelBtn.style.display = '';
+                if (closeBtn) closeBtn.style.display = '';
+            }
+
+            modal.style.display = 'flex';
+            setTimeout(() => {
+                const curInput = document.getElementById('currentPasswordInput');
+                if (curInput) curInput.focus();
+            }, 100);
+        }
+
+        function closeChangePasswordModal() {
+            if (currentUser && currentUser.must_change_password) {
+                showToast("⚠️ Password update is required before accessing the dashboard.", "error");
+                return;
+            }
+            const modal = document.getElementById('changePasswordModal');
+            if (modal) modal.style.display = 'none';
+            const form = document.getElementById('changePasswordForm');
+            if (form) form.reset();
+        }
+
+        function togglePasswordVisibility(inputId, btn) {
+            const input = document.getElementById(inputId);
+            if (!input) return;
+            if (input.type === 'password') {
+                input.type = 'text';
+                if (btn) btn.innerText = '🙈';
+            } else {
+                input.type = 'password';
+                if (btn) btn.innerText = '👁️';
+            }
+        }
+
+        async function submitChangePassword(e) {
+            if (e) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+            const oldP = (document.getElementById('currentPasswordInput').value || '').trim();
+            const newP = (document.getElementById('newPasswordInput').value || '').trim();
+            const confirmP = (document.getElementById('confirmPasswordInput').value || '').trim();
+            const errDiv = document.getElementById('changePasswordError');
+            const successDiv = document.getElementById('changePasswordSuccess');
+            const submitBtn = document.getElementById('changePasswordSubmitBtn');
+            const submitText = document.getElementById('changePasswordSubmitText');
+            const spinner = document.getElementById('changePasswordSpinner');
+
+            if (errDiv) { errDiv.style.display = 'none'; errDiv.innerText = ''; }
+            if (successDiv) { successDiv.style.display = 'none'; successDiv.innerText = ''; }
+
+            const showError = (msg) => {
+                if (errDiv) {
+                    errDiv.innerText = msg;
+                    errDiv.style.display = 'block';
+                }
+                showToast(msg, 'error');
+            };
+
+            if (!oldP || !newP || !confirmP) {
+                showError('Please fill in all password fields.');
+                return false;
+            }
+
+            if (newP.length < 8) {
+                showError('New password must be at least 8 characters long.');
+                return false;
+            }
+
+            if (newP.length < 10) {
+                showError('New password must be at least 10 characters long.');
+                return false;
+            }
+
+            if (newP !== confirmP) {
+                showError('New password and confirmation do not match.');
+                return false;
+            }
+
+            if (oldP === newP) {
+                showError('New password cannot be the same as your current password.');
+                return false;
+            }
+
+            if (submitBtn) submitBtn.disabled = true;
+            if (spinner) spinner.style.display = 'inline-block';
+            if (submitText) submitText.innerText = 'Updating...';
+
+            try {
+                const token = localStorage.getItem('robotex_auth_token') || '';
+                const headers = {
+                    'Content-Type': 'application/json',
+                    'X-Requested-With': 'XMLHttpRequest',
+                    'X-CSRF-Token': '1'
+                };
+                if (token) {
+                    headers['Authorization'] = 'Bearer ' + token;
+                }
+
+                const res = await fetch('/api/auth/change-password', {
+                    method: 'POST',
+                    credentials: 'include',
+                    headers: headers,
+                    body: JSON.stringify({
+                        old_password: oldP,
+                        new_password: newP
+                    })
+                });
+
+                const data = await res.json();
+                if (res.ok && data.status === 'success') {
+                    if (successDiv) {
+                        successDiv.innerText = '✅ Password changed successfully!';
+                        successDiv.style.display = 'block';
+                    }
+                    showToast('Password changed successfully', 'success');
+
+                    if (currentUser) {
+                        currentUser.must_change_password = false;
+                    }
+
+                    const noticeEl = document.getElementById('changePasswordNotice');
+                    if (noticeEl) noticeEl.style.display = 'none';
+
+                    setTimeout(async () => {
+                        const modal = document.getElementById('changePasswordModal');
+                        if (modal) modal.style.display = 'none';
+                        const form = document.getElementById('changePasswordForm');
+                        if (form) form.reset();
+                        if (successDiv) successDiv.style.display = 'none';
+
+                        await initDashboard();
+                    }, 1200);
+                } else {
+                    let errMsg = 'Failed to update password. Please check your credentials.';
+                    if (typeof data.detail === 'string') {
+                        errMsg = data.detail;
+                    } else if (Array.isArray(data.detail)) {
+                        errMsg = data.detail.map(d => d.msg || JSON.stringify(d)).join(', ');
+                    } else if (data.message) {
+                        errMsg = data.message;
+                    }
+                    showError(errMsg);
+                }
+            } catch (err) {
+                showError('Network error: ' + err.message);
+            } finally {
+                if (submitBtn) submitBtn.disabled = false;
+                if (spinner) spinner.style.display = 'none';
+                if (submitText) submitText.innerText = 'Update Password';
+            }
+            return false;
+        }
+
+        async function checkAuth() {
+            const token = localStorage.getItem('robotex_auth_token');
+            const overlay = document.getElementById('loginOverlay');
+            if (!token || token.length < 5) {
+                if (overlay) overlay.style.display = 'flex';
+                return;
+            }
+            try {
+                const res = await fetch('/api/auth/me', {
+                    headers: { 'Authorization': 'Bearer ' + token },
+                    credentials: 'include'
+                });
+                if (res.ok) {
+                    currentUser = await res.json();
+                    updateUserDisplay();
+                    if (overlay) overlay.style.display = 'none';
+                    if (currentUser && currentUser.must_change_password) {
+                        openChangePasswordModal(true);
+                    } else {
+                        initDashboard();
+                    }
+                } else {
+                    localStorage.removeItem('robotex_auth_token');
+                    if (overlay) overlay.style.display = 'flex';
+                }
+            } catch (e) {
+                if (overlay) overlay.style.display = 'none';
+                initDashboard();
+            }
+        }
+
+        async function handleLogin(e) {
+            if (e) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+            const u = document.getElementById('loginUsername').value.trim();
+            const p = document.getElementById('loginPassword').value.trim();
+            const errDiv = document.getElementById('loginError');
+            const btn = document.getElementById('loginSubmitBtn');
+
+            if (!u || !p) {
+                errDiv.innerText = "Please enter username and password";
+                errDiv.style.display = 'block';
+                return false;
+            }
+
+            btn.disabled = true;
+            btn.innerText = 'Verifying...';
+            errDiv.style.display = 'none';
+
+            try {
+                const res = await fetch('/api/auth/login', {
+                    method: 'POST',
+                    credentials: 'include',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username: u, password: p })
+                });
+
+                const data = await res.json();
+                if (res.ok && (data.status === 'success' || data.status === 'must_change_password')) {
+                    const token = data.token;
+                    localStorage.setItem('robotex_auth_token', token);
+                    currentUser = {
+                        username: data.username,
+                        role: data.role,
+                        full_name: data.full_name,
+                        must_change_password: Boolean(data.must_change_password)
+                    };
+                    updateUserDisplay();
+                    if (document.activeElement && typeof document.activeElement.blur === 'function') {
+                        document.activeElement.blur();
+                    }
+                    const overlay = document.getElementById('loginOverlay');
+                    if (overlay) overlay.style.display = 'none';
+
+                    if (currentUser.must_change_password) {
+                        openChangePasswordModal(true);
+                    } else {
+                        await initDashboard();
+                    }
+                } else {
+                    errDiv.innerText = data.detail || 'Invalid username or password';
+                    errDiv.style.display = 'block';
+                }
+            } catch (err) {
+                errDiv.innerText = 'Network error: ' + err.message;
+                errDiv.style.display = 'block';
+            } finally {
+                btn.disabled = false;
+                btn.innerText = '🔒 Sign In to Dashboard';
+            }
+            return false;
+        }
+
+        function handleLogout() {
+            if (!confirm("Are you sure you want to log out?")) return;
+            localStorage.removeItem('robotex_auth_token');
+            currentUser = null;
+            fetch('/api/auth/logout', { method: 'POST', credentials: 'include' });
+            const overlay = document.getElementById('loginOverlay');
+            if (overlay) overlay.style.display = 'flex';
+            document.getElementById('loginPassword').value = '';
+        }
+
+        function openManualAttendanceModal() {
+            const modal = document.getElementById('manualAttendanceModal');
+            if (!modal) return;
+
+            // Populate trainer dropdown
+            const select = document.getElementById('manTrainerId');
+            select.innerHTML = '<option value="">-- Select Field Trainer --</option>';
+
+            const trainers = Object.values(window.currentTrainersMap || {}).filter(t => t.is_active);
+            trainers.sort((a,b) => (a.name || '').localeCompare(b.name || ''));
+            trainers.forEach(t => {
+                const opt = document.createElement('option');
+                opt.value = t.id;
+                opt.textContent = `${t.name} (+${t.phone_number}) - ${t.role || 'Trainer'}`;
+                select.appendChild(opt);
+            });
+
+            const todayStr = getTodayDateStr();
+            const dateInput = document.getElementById('manDate');
+            dateInput.value = todayStr;
+            dateInput.max = todayStr;
+
+            document.getElementById('manLoginTime').value = '';
+            document.getElementById('manLogoutTime').value = '';
+            document.getElementById('manReason').value = 'PHONE_DAMAGED';
+            document.getElementById('manRemark').value = '';
+            
+            // Populate approvers dropdown (Manager / Admin, excluding self)
+            const apprSelect = document.getElementById('manApprovedBy');
+            if (apprSelect) {
+                apprSelect.innerHTML = '<option value="">-- Loading Approvers... --</option>';
+                fetch('/api/users/approvers').then(r => r.json()).then(list => {
+                    apprSelect.innerHTML = '<option value="">-- Select Approver (Manager / Admin) --</option>';
+                    (list || []).forEach(u => {
+                        if (currentUser && (u.username === currentUser.username || (currentUser.full_name && u.full_name === currentUser.full_name))) {
+                            return; // Prevent self-approval in UI
+                        }
+                        const opt = document.createElement('option');
+                        opt.value = u.username;
+                        opt.textContent = `${u.full_name || u.username} (${u.role.toUpperCase()})`;
+                        apprSelect.appendChild(opt);
+                    });
+                }).catch(e => {
+                    console.error("Could not load approvers:", e);
+                    apprSelect.innerHTML = '<option value="">-- Error loading approvers --</option>';
+                });
+            }
+
+            document.getElementById('manOverwrite').checked = false;
+            document.getElementById('manOverwriteContainer').style.display = 'none';
+            document.getElementById('manError').style.display = 'none';
+
+            modal.style.display = 'flex';
+        }
+
+        function closeManualAttendanceModal() {
+            const modal = document.getElementById('manualAttendanceModal');
+            if (modal) modal.style.display = 'none';
+        }
+
+        async function submitManualAttendance() {
+            const trainerId = parseInt(document.getElementById('manTrainerId').value, 10);
+            const dateVal = document.getElementById('manDate').value;
+            const loginTime = document.getElementById('manLoginTime').value.trim() || null;
+            const logoutTime = document.getElementById('manLogoutTime').value.trim() || null;
+            const reason = document.getElementById('manReason').value;
+            const approvedBy = document.getElementById('manApprovedBy').value.trim();
+            const remark = document.getElementById('manRemark').value.trim();
+            const overwrite = document.getElementById('manOverwrite').checked;
+            const errEl = document.getElementById('manError');
+            const btn = document.getElementById('manSubmitBtn');
+
+            if (!trainerId) {
+                errEl.innerText = "Please select a field trainer";
+                errEl.style.display = 'block';
+                return;
+            }
+            if (!dateVal) {
+                errEl.innerText = "Please select a date";
+                errEl.style.display = 'block';
+                return;
+            }
+            if (!loginTime && !logoutTime) {
+                errEl.innerText = "At least one of login time or logout time is required (login-only or logout-only allowed).";
+                errEl.style.display = 'block';
+                return;
+            }
+            if (!remark || remark.length < 10) {
+                errEl.innerText = "Remark is required and must be at least 10 characters long.";
+                errEl.style.display = 'block';
+                return;
+            }
+            if (!approvedBy) {
+                errEl.innerText = "Approved By is required";
+                errEl.style.display = 'block';
+                return;
+            }
+
+            errEl.style.display = 'none';
+            btn.disabled = true;
+            btn.innerText = 'Submitting...';
+
+            const payload = {
+                trainer_id: trainerId,
+                date: dateVal,
+                login_time: loginTime,
+                logout_time: logoutTime,
+                reason: reason,
+                remark: remark,
+                approved_by: approvedBy,
+                overwrite: overwrite
+            };
+
+            try {
+                const res = await fetch('/api/attendance/manual', {
+                    method: 'POST',
+                    headers: getAuthHeaders(),
+                    credentials: 'include',
+                    body: JSON.stringify(payload)
+                });
+
+                const data = await res.json();
+                if (res.ok) {
+                    showToast(`✅ Manual attendance saved! (${(data.work_hours || 0).toFixed(2)} hrs)`);
+                    closeManualAttendanceModal();
+                    await fetchAttendance();
+                } else if (res.status === 409) {
+                    errEl.innerText = `⚠️ ${data.detail || 'An attendance record already exists for this trainer and date.'} Check the overwrite box below if you wish to overwrite.`;
+                    errEl.style.display = 'block';
+                    document.getElementById('manOverwriteContainer').style.display = 'block';
+                } else {
+                    errEl.innerText = `❌ Error (${res.status}): ${data.detail || 'Could not save manual attendance.'}`;
+                    errEl.style.display = 'block';
+                }
+            } catch (err) {
+                errEl.innerText = `❌ Network Error: ${err.message}`;
+                errEl.style.display = 'block';
+            } finally {
+                btn.disabled = false;
+                btn.innerText = '💾 Submit Manual Attendance';
+            }
+        }
+
+        function openEditRemarkModal(id) {
+            const rec = allAttendanceData.find(r => r.id === id);
+            if (!rec) return;
+            document.getElementById('editRemarkAttId').value = id;
+            document.getElementById('editRemarkText').value = rec.remark || rec.notes || '';
+            document.getElementById('editRemarkSub').innerText = `Record #${id} - ${rec.trainer_name || 'Trainer'} on ${rec.date}`;
+            document.getElementById('editRemarkError').style.display = 'none';
+            document.getElementById('editRemarkModal').style.display = 'flex';
+        }
+
+        function closeEditRemarkModal() {
+            const modal = document.getElementById('editRemarkModal');
+            if (modal) modal.style.display = 'none';
+        }
+
+        async function submitEditRemark() {
+            const id = document.getElementById('editRemarkAttId').value;
+            const remark = document.getElementById('editRemarkText').value.trim();
+            const errEl = document.getElementById('editRemarkError');
+            const btn = document.getElementById('editRemarkSubmitBtn');
+
+            if (!remark || remark.length < 10) {
+                errEl.innerText = "Remark must be at least 10 characters long.";
+                errEl.style.display = 'block';
+                return;
+            }
+
+            errEl.style.display = 'none';
+            btn.disabled = true;
+            btn.innerText = 'Updating...';
+
+            try {
+                const res = await fetch(`/api/attendance/${id}/remark`, {
+                    method: 'PATCH',
+                    headers: getAuthHeaders(),
+                    credentials: 'include',
+                    body: JSON.stringify({ remark })
+                });
+                const data = await res.json();
+                if (res.ok) {
+                    showToast("✅ Remark updated successfully!");
+                    closeEditRemarkModal();
+                    await fetchAttendance();
+                } else {
+                    errEl.innerText = `❌ Error (${res.status}): ${data.detail || 'Could not update remark.'}`;
+                    errEl.style.display = 'block';
+                }
+            } catch (err) {
+                errEl.innerText = `❌ Network Error: ${err.message}`;
+                errEl.style.display = 'block';
+            } finally {
+                btn.disabled = false;
+                btn.innerText = 'Save Remark';
+            }
+        }
+
+        function openVoidModal(id) {
+            const rec = allAttendanceData.find(r => r.id === id);
+            if (!rec) return;
+            document.getElementById('voidAttId').value = id;
+            document.getElementById('voidReasonText').value = '';
+            document.getElementById('voidSub').innerText = `Record #${id} - ${rec.trainer_name || 'Trainer'} on ${rec.date}`;
+            document.getElementById('voidError').style.display = 'none';
+            document.getElementById('voidModal').style.display = 'flex';
+        }
+
+        function closeVoidModal() {
+            const modal = document.getElementById('voidModal');
+            if (modal) modal.style.display = 'none';
+        }
+
+        async function submitVoid() {
+            const id = document.getElementById('voidAttId').value;
+            const reason = document.getElementById('voidReasonText').value.trim();
+            const errEl = document.getElementById('voidError');
+            const btn = document.getElementById('voidSubmitBtn');
+
+            if (!reason || reason.length < 5) {
+                errEl.innerText = "Please provide a valid voiding reason (minimum 5 characters).";
+                errEl.style.display = 'block';
+                return;
+            }
+
+            errEl.style.display = 'none';
+            btn.disabled = true;
+            btn.innerText = 'Voiding...';
+
+            try {
+                const res = await fetch(`/api/attendance/${id}/void`, {
+                    method: 'POST',
+                    headers: getAuthHeaders(),
+                    credentials: 'include',
+                    body: JSON.stringify({ reason })
+                });
+                const data = await res.json();
+                if (res.ok) {
+                    showToast("✅ Record voided successfully.");
+                    closeVoidModal();
+                    await fetchAttendance();
+                } else {
+                    errEl.innerText = `❌ Error (${res.status}): ${data.detail || 'Could not void record.'}`;
+                    errEl.style.display = 'block';
+                }
+            } catch (err) {
+                errEl.innerText = `❌ Network Error: ${err.message}`;
+                errEl.style.display = 'block';
+            } finally {
+                btn.disabled = false;
+                btn.innerText = 'Confirm Void';
+            }
+        }
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+
+            const targetTab = document.getElementById(tabId);
+            if (targetTab) targetTab.classList.add('active');
+
+            const activeBtn = Array.from(document.querySelectorAll('.tab-btn')).find(b => b.getAttribute('onclick').includes(tabId));
+            if (activeBtn) activeBtn.classList.add('active');
+
+            if (tabId === 'attendanceTab') fetchAttendance();
+            if (tabId === 'trainersTab') fetchTrainers();
+            if (tabId === 'settingsTab') loadSettings();
+        }
+
+        let allAttendanceData = [];
+        let filteredAttendanceData = [];
+        let currentPage = 1;
+        let pageSize = 10;
+        let activeDateFilter = 'TODAY'; // 'TODAY', 'CUSTOM', 'ALL'
+        let selectedCustomDate = null;
+
+        function getTodayDateStr() {
+            const now = new Date();
+            const y = now.getFullYear();
+            const m = String(now.getMonth() + 1).padStart(2, '0');
+            const d = String(now.getDate()).padStart(2, '0');
+            return `${y}-${m}-${d}`;
+        }
+
+        function formatDisplayDate(dateStr) {
+            if (!dateStr) return '';
+            try {
+                const parts = dateStr.split('-');
+                if (parts.length === 3) {
+                    const dt = new Date(parts[0], parts[1] - 1, parts[2]);
+                    return dt.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+                }
+            } catch (e) {}
+            return dateStr;
+        }
+
+        async function fetchAttendance() {
+            try {
+                const res = await fetch('/api/attendance', { headers: getAuthHeaders(), credentials: 'include' });
+                const data = await res.json();
+                allAttendanceData = data || [];
+
+                // Smart auto-fallback: If today has 0 records (e.g. weekend / morning before shifts),
+                // automatically show the latest available date's records so dashboard never opens blank!
+                const todayStr = getTodayDateStr();
+                const hasToday = allAttendanceData.some(r => r.date === todayStr);
+                if (!hasToday && allAttendanceData.length > 0 && activeDateFilter === 'TODAY') {
+                    const uniqueDates = [...new Set(allAttendanceData.map(r => r.date))].filter(Boolean).sort().reverse();
+                    if (uniqueDates.length > 0) {
+                        const latestDate = uniqueDates[0];
+                        const picker = document.getElementById('attendanceDatePicker');
+                        if (picker) picker.value = latestDate;
+                        selectDateFilter('CUSTOM', latestDate);
+                        const lblActive = document.getElementById('lblActiveDateDisplay');
+                        if (lblActive) {
+                            lblActive.innerHTML = `<span style="color:#B45309; font-weight:800;">Latest Records (${formatDisplayDate(latestDate)})</span> <span style="font-size:11px; font-weight:600; color:#6B7280; background:#F3F4F6; padding:2px 6px; border-radius:4px; margin-left:4px;">(No check-ins today yet)</span>`;
+                        }
+                        return;
+                    }
+                }
+
+                applyFiltersAndRender();
+            } catch (err) {
+                console.error("Error fetching attendance:", err);
+                showToast("❌ Could not load attendance records");
+            }
+        }
+
+        function selectDateFilter(mode, customDate = null) {
+            activeDateFilter = mode;
+            const btnToday = document.getElementById('btnFilterToday');
+            const btnPrev = document.getElementById('btnFilterPrev');
+            const btnAll = document.getElementById('btnFilterAll');
+            const prevPicker = document.getElementById('prevDatePickerContainer');
+            const lblActive = document.getElementById('lblActiveDateDisplay');
+
+            if (btnToday) btnToday.classList.remove('active');
+            if (btnPrev) btnPrev.classList.remove('active');
+            if (btnAll) btnAll.classList.remove('active');
+
+            const todayStr = getTodayDateStr();
+
+            if (mode === 'TODAY') {
+                if (btnToday) btnToday.classList.add('active');
+                if (prevPicker) prevPicker.style.display = 'none';
+                if (lblActive) {
+                    lblActive.innerText = `Today (${formatDisplayDate(todayStr)})`;
+                    lblActive.style.color = 'var(--primary-dark)';
+                }
+            } else if (mode === 'CUSTOM') {
+                if (btnPrev) btnPrev.classList.add('active');
+                if (prevPicker) prevPicker.style.display = 'inline-flex';
+                selectedCustomDate = customDate || document.getElementById('attendanceDatePicker').value;
+                if (lblActive) {
+                    lblActive.innerText = `Previous Date (${formatDisplayDate(selectedCustomDate) || 'Selected'})`;
+                    lblActive.style.color = '#B45309';
+                }
+            } else if (mode === 'ALL') {
+                if (btnAll) btnAll.classList.add('active');
+                if (prevPicker) prevPicker.style.display = 'none';
+                if (lblActive) {
+                    lblActive.innerText = `All Historical Dates`;
+                    lblActive.style.color = '#4338CA';
+                }
+            }
+
+            currentPage = 1;
+            applyFiltersAndRender();
+        }
+
+        function togglePrevDatePicker() {
+            const prevPicker = document.getElementById('prevDatePickerContainer');
+            const picker = document.getElementById('attendanceDatePicker');
+            
+            if (prevPicker.style.display === 'none' || !prevPicker.style.display) {
+                if (!picker.value) {
+                    // Default to yesterday
+                    const y = new Date();
+                    y.setDate(y.getDate() - 1);
+                    const yStr = `${y.getFullYear()}-${String(y.getMonth() + 1).padStart(2, '0')}-${String(y.getDate()).padStart(2, '0')}`;
+                    picker.value = yStr;
+                }
+                selectDateFilter('CUSTOM', picker.value);
+            } else {
+                selectDateFilter('TODAY');
+            }
+        }
+
+        function onCustomDateSelected(val) {
+            if (val) {
+                selectDateFilter('CUSTOM', val);
+            }
+        }
+
+        function changePageSize(newSize) {
+            pageSize = (newSize === 'ALL') ? 999999 : parseInt(newSize, 10);
+            currentPage = 1;
+            renderCurrentPage();
+        }
+
+        function goToPage(page) {
+            currentPage = page;
+            renderCurrentPage();
+            // Smooth scroll table into view
+            const tbl = document.getElementById('attendanceTableBody');
+            if (tbl) tbl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function onSearchInputChanged(val) {
+            const btnClear = document.getElementById('btnClearSearch');
+            if (btnClear) {
+                btnClear.style.display = (val && val.trim().length > 0) ? 'inline-block' : 'none';
+            }
+            filterAttendanceTable();
+        }
+
+        function clearSearchInput() {
+            const input = document.getElementById('attendanceSearchInput');
+            if (input) {
+                input.value = '';
+                input.focus();
+            }
+            const btnClear = document.getElementById('btnClearSearch');
+            if (btnClear) btnClear.style.display = 'none';
+            filterAttendanceTable();
+        }
+
+        function resetAllFilters() {
+            const searchInput = document.getElementById('attendanceSearchInput');
+            if (searchInput) searchInput.value = '';
+            const btnClear = document.getElementById('btnClearSearch');
+            if (btnClear) btnClear.style.display = 'none';
+            
+            const statusFilter = document.getElementById('attendanceStatusFilter');
+            if (statusFilter) statusFilter.value = 'ALL';
+
+            const todayStr = getTodayDateStr();
+            const hasToday = allAttendanceData.some(r => r.date === todayStr);
+            if (hasToday || allAttendanceData.length === 0) {
+                selectDateFilter('TODAY');
+            } else {
+                const uniqueDates = [...new Set(allAttendanceData.map(r => r.date))].filter(Boolean).sort().reverse();
+                const latestDate = uniqueDates.length > 0 ? uniqueDates[0] : null;
+                if (latestDate) {
+                    const picker = document.getElementById('attendanceDatePicker');
+                    if (picker) picker.value = latestDate;
+                    selectDateFilter('CUSTOM', latestDate);
+                } else {
+                    selectDateFilter('ALL');
+                }
+            }
+        }
+
+        function applyFiltersAndRender() {
+            const rawSearch = (document.getElementById('attendanceSearchInput')?.value || '').trim();
+            // Guard: If browser automatically fills admin credentials or username, ignore it
+            const lowerSearch = rawSearch.toLowerCase();
+            const isAdminAutofill = (lowerSearch === 'admin' || lowerSearch === 'administrator' || lowerSearch === 'sgsvkale');
+            const search = isAdminAutofill ? '' : lowerSearch;
+
+            const status = document.getElementById('attendanceStatusFilter')?.value || 'ALL';
+            const todayStr = getTodayDateStr();
+
+            // Guard: Fallback if CUSTOM date is not selected
+            let safeCustomDate = selectedCustomDate;
+            if (activeDateFilter === 'CUSTOM' && (!safeCustomDate || safeCustomDate.trim() === '')) {
+                safeCustomDate = document.getElementById('attendanceDatePicker')?.value || todayStr;
+            }
+
+            filteredAttendanceData = allAttendanceData.filter(r => {
+                // 1. Date filter
+                if (activeDateFilter === 'TODAY') {
+                    if (r.date !== todayStr) return false;
+                } else if (activeDateFilter === 'CUSTOM') {
+                    if (r.date !== safeCustomDate) return false;
+                }
+
+                // 2. Search filter (Trainer name, phone, verified locality, date)
+                if (search) {
+                    const matchName = (r.trainer_name || '').toLowerCase().includes(search);
+                    const matchPhone = (r.trainer_phone || '').toLowerCase().includes(search);
+                    const matchLoc = (r.login_location || '').toLowerCase().includes(search) || 
+                                     (r.logout_location || '').toLowerCase().includes(search);
+                    const matchDate = (r.date || '').toLowerCase().includes(search);
+                    if (!matchName && !matchPhone && !matchLoc && !matchDate) return false;
+                }
+
+                // 3. Status filter
+                if (status !== 'ALL') {
+                    if (status === 'PRESENT') {
+                        if (r.status !== 'PRESENT' && r.status !== 'HALF_DAY') return false;
+                    } else if (r.status !== status) {
+                        return false;
+                    }
+                }
+
+                return true;
+            });
+
+            updateKpis(filteredAttendanceData);
+            const badge = document.getElementById('attendanceBadgeCount');
+            if (badge) badge.innerText = `${filteredAttendanceData.length} Records`;
+
+            currentPage = 1;
+            renderCurrentPage();
+        }
+
+        function filterAttendanceTable() {
+            applyFiltersAndRender();
+        }
+
+        function updateKpis(data) {
+            let totalHours = 0;
+            let completeShifts = 0;
+            let missingLogouts = 0;
+            const uniqueTrainers = new Set();
+
+            data.forEach(r => {
+                totalHours += (r.work_hours || 0);
+                if (r.trainer_name) uniqueTrainers.add(r.trainer_name);
+                if (r.status === 'PRESENT' || r.status === 'HALF_DAY') completeShifts++;
+                if (r.status === 'MISSING_LOGOUT') missingLogouts++;
+            });
+
+            document.getElementById('kpiActiveTrainers').innerText = uniqueTrainers.size;
+            document.getElementById('kpiTotalHours').innerText = `${totalHours.toFixed(1)}h`;
+            document.getElementById('kpiCompletedShifts').innerText = completeShifts;
+            document.getElementById('kpiMissingLogouts').innerText = missingLogouts;
+        }
+
+        function renderCurrentPage() {
+            const totalRecords = filteredAttendanceData.length;
+            const totalPages = Math.ceil(totalRecords / pageSize) || 1;
+
+            if (currentPage > totalPages) currentPage = totalPages;
+            if (currentPage < 1) currentPage = 1;
+
+            const startIdx = totalRecords === 0 ? 0 : (currentPage - 1) * pageSize;
+            const endIdx = Math.min(startIdx + pageSize, totalRecords);
+            const pageRecords = filteredAttendanceData.slice(startIdx, endIdx);
+
+            const tbody = document.getElementById('attendanceTableBody');
+            if (pageRecords.length === 0) {
+                const searchVal = document.getElementById('attendanceSearchInput')?.value?.trim();
+                const statusVal = document.getElementById('attendanceStatusFilter')?.value;
+                const hasSearch = searchVal && searchVal.length > 0;
+                const hasStatus = statusVal && statusVal !== 'ALL';
+                
+                let filterSummary = '';
+                if (hasSearch) filterSummary += `<span style="background: #FEE2E2; color: #991B1B; padding: 2px 8px; border-radius: 6px; font-weight: 600; font-size: 11px; margin: 0 4px;">Search: "${escapeHtml(searchVal)}"</span>`;
+                if (hasStatus) filterSummary += `<span style="background: #FEF3C7; color: #92400E; padding: 2px 8px; border-radius: 6px; font-weight: 600; font-size: 11px; margin: 0 4px;">Status: ${statusVal}</span>`;
+
+                const dateLabel = activeDateFilter === 'TODAY' 
+                    ? 'today (' + getTodayDateStr() + ')' 
+                    : (activeDateFilter === 'CUSTOM' ? selectedCustomDate : 'selected filters');
+                
+                const uniqueDates = [...new Set(allAttendanceData.map(r => r.date))].filter(Boolean).sort().reverse();
+                const latestAvailableDate = uniqueDates.length > 0 ? uniqueDates[0] : null;
+
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="11" style="text-align: center; padding: 40px; color: var(--text-muted);">
+                            <div style="font-size: 28px; margin-bottom: 8px;">📭</div>
+                            <div style="font-weight: 800; color: #1E293B; font-size: 15px;">No attendance records found for ${dateLabel}</div>
+                            ${allAttendanceData.length > 0 ? `<div style="margin-top: 4px; font-size: 13px; color: #059669; font-weight: 600;">✓ Total ${allAttendanceData.length} records safely recorded in system.</div>` : ''}
+                            ${filterSummary ? `<div style="margin-top: 8px; font-size: 12px; color: #64748B;">Active filters applied: ${filterSummary}</div>` : ''}
+                            <div style="display: flex; justify-content: center; gap: 10px; margin-top: 14px; flex-wrap: wrap;">
+                                ${latestAvailableDate ? `
+                                <button type="button" class="btn btn-primary" onclick="selectDateFilter('CUSTOM', '${latestAvailableDate}')" style="padding: 7px 16px; font-size: 12px;">
+                                    📅 View Latest Records (${formatDisplayDate(latestAvailableDate)})
+                                </button>` : ''}
+                                <button type="button" class="btn btn-outline" onclick="selectDateFilter('ALL')" style="padding: 7px 14px; font-size: 12px;">
+                                    📂 View All Historical Dates (${allAttendanceData.length} Total)
+                                </button>
+                                <button type="button" class="btn btn-outline" onclick="resetAllFilters()" style="padding: 7px 14px; font-size: 12px;">
+                                    🔄 Reset All Filters
+                                </button>
+                            </div>
+                        </td>
+                    </tr>`;
+            } else {
+                tbody.innerHTML = pageRecords.map(r => {
+                    const isManual = (r.source === 'MANUAL');
+                    const isVoided = Boolean(r.voided);
+                    const needsReview = Boolean(r.needs_review);
+
+                    const sourceBadge = isManual
+                        ? `<span class="status-pill" style="background: #EFF6FF; color: #1D4ED8; border: 1px solid #BFDBFE; font-size: 11px; margin-bottom: 3px;" title="Manual entry by ${escapeHtml(r.entered_by || 'HR/Admin')}: ${escapeHtml(r.remark || '')}">✍️ Manual</span>`
+                        : `<span class="status-pill" style="background: #F1F5F9; color: #475569; border: 1px solid #E2E8F0; font-size: 11px; margin-bottom: 3px;">💬 WhatsApp</span>`;
+
+                    let statusBadge = '';
+                    if (isVoided) {
+                        statusBadge = `<div style="margin-top: 2px;"><span class="status-pill" style="background: #FEE2E2; color: #991B1B; border: 1px solid #FCA5A5; font-size: 11px;" title="Voided by ${escapeHtml(r.voided_by || '')}: ${escapeHtml(r.voided_reason || '')}">🚫 Voided</span></div>`;
+                    } else if (needsReview) {
+                        statusBadge = `<div style="margin-top: 2px;"><span class="status-pill" style="background: #FEF3C7; color: #92400E; border: 1px solid #FCD34D; font-size: 11px;" title="WhatsApp photo arrived after manual entry - Needs Review!">⚠️ Review</span></div>`;
+                    } else if (r.ocr_verified) {
+                        statusBadge = `<div style="margin-top: 2px;"><span class="tag-ocr tag-ocr-verified" title="Verified via Timestamp Camera burned watermark">✓ Verified</span></div>`;
+                    } else {
+                        statusBadge = `<div style="margin-top: 2px;"><span class="tag-ocr" style="color: #64748B; background: #F1F5F9;">Pending</span></div>`;
+                    }
+
+                    const phoneDisplay = r.trainer_phone 
+                        ? `<span style="font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; color: #1F2937; font-weight: 600; font-size: 12px; letter-spacing: -0.2px;">+${escapeHtml(r.trainer_phone)}</span>` 
+                        : `<span style="color: var(--text-muted);">--</span>`;
+
+                    const rawLoginLoc = r.login_location ? String(r.login_location).trim() : '';
+                    const rawLogoutLoc = r.logout_location ? String(r.logout_location).trim() : '';
+
+                    const loginLoc = rawLoginLoc 
+                        ? `<div class="location-cell" title="${escapeHtml(rawLoginLoc)}"><span style="color: #C9182B; margin-right: 4px;">📍</span>${escapeHtml(rawLoginLoc)}</div>`
+                        : `<span style="color: #94A3B8; font-style: italic; font-size: 11.5px;">${isManual ? 'Manual Entry' : 'Not stamped'}</span>`;
+
+                    const logoutLoc = rawLogoutLoc 
+                        ? `<div class="location-cell" title="${escapeHtml(rawLogoutLoc)}"><span style="color: #059669; margin-right: 4px;">📍</span>${escapeHtml(rawLogoutLoc)}</div>`
+                        : `<span style="color: #94A3B8; font-style: italic; font-size: 11.5px;">${isManual ? 'Manual Entry' : 'Not stamped'}</span>`;
+
+                    const loginTimeDisplay = r.login_time 
+                        ? `<span style="font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-weight: 700; color: #0F172A; font-size: 12px;">${r.login_time}</span>` 
+                        : `<span style="display: inline-flex; align-items: center; gap: 3px; background: #FEF2F2; color: #B91C1C; border: 1px solid #FECACA; padding: 2px 6px; border-radius: 4px; font-size: 10.5px; font-weight: 700;" title="Login not recorded">⚠️ Missing In</span>`;
+
+                    const logoutTimeDisplay = r.logout_time 
+                        ? `<span style="font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-weight: 700; color: #0F172A; font-size: 12px;">${r.logout_time}</span>` 
+                        : `<span style="display: inline-flex; align-items: center; gap: 3px; background: #FEF2F2; color: #B91C1C; border: 1px solid #FECACA; padding: 2px 6px; border-radius: 4px; font-size: 10.5px; font-weight: 700;" title="Logout not recorded">⚠️ Missing Out</span>`;
+
+                    // Dynamic Work Hours (8-Hour Standard Shift: Threshold = 4.00 hrs)
+                    let hoursDisplay = '';
+                    const hoursVal = Number(r.work_hours || 0);
+                    if (isVoided) {
+                        hoursDisplay = `<s style="font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; color: #94A3B8; font-size: 11.5px;">0.00 hrs</s>`;
+                    } else if (hoursVal === 0 || !r.logout_time) {
+                        // In-shift / pending logout: neutral gray without marking as failure
+                        hoursDisplay = `<span class="hours-in-shift" style="font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-weight: 700; color: #64748B; font-size: 12px;" title="In-shift / Pending Logout">${hoursVal.toFixed(2)} hrs</span>`;
+                    } else if (hoursVal >= 4.00) {
+                        // >= 4.00 hrs (50% or more of standard 8-hour shift): bold green (#16a34a)
+                        hoursDisplay = `<span class="hours-standard-full" style="font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-weight: 800; color: #16A34A; font-size: 12px;" title="${hoursVal.toFixed(2)} hrs (Standard Shift >= 50%)">${hoursVal.toFixed(2)} hrs</span>`;
+                    } else {
+                        // < 4.00 hrs (Less than 50% of standard 8-hour shift): red (#dc2626)
+                        hoursDisplay = `<span class="hours-standard-short" style="font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-weight: 800; color: #DC2626; font-size: 12px;" title="${hoursVal.toFixed(2)} hrs (Less than 50% of shift)">${hoursVal.toFixed(2)} hrs</span>`;
+                    }
+
+                    const stripShiftLabels = (txt) => {
+                        if (!txt) return '';
+                        return String(txt)
+                            .replace(/\b(Half\s*Day|Full\s*Day|Short\s*Day)\b/gi, '')
+                            .replace(/\s{2,}/g, ' ')
+                            .trim();
+                    };
+
+                    let remarksContent = '';
+                    const fullRemarkTooltip = isManual 
+                        ? `${r.manual_reason ? '[' + r.manual_reason + '] ' : ''}${r.remark || ''}${r.approved_by ? ' (Appr: ' + r.approved_by + ')' : ''}`
+                        : (r.remark || r.notes || '');
+
+                    if (isManual) {
+                        const cleanRemark = stripShiftLabels(r.remark || '');
+                        const cleanReason = stripShiftLabels(r.manual_reason || 'MANUAL');
+                        remarksContent = `
+                            <div class="remarks-cell" title="${escapeHtml(fullRemarkTooltip)}">
+                                <span style="font-weight: 700; color: #1D4ED8; font-size: 11px;">[${escapeHtml(cleanReason)}]</span>
+                                <span style="color: #334155; font-size: 11.5px;">${escapeHtml(cleanRemark)}</span>
+                            </div>
+                            ${r.approved_by ? `<div style="font-size: 10.5px; color: #64748B; margin-top: 1px;">Appr: ${escapeHtml(r.approved_by)}</div>` : ''}
+                            ${isVoided ? `<div style="font-size: 10.5px; color: #DC2626; font-weight: 700; margin-top: 1px;">Void: ${escapeHtml(r.voided_reason || '')}</div>` : ''}
+                        `;
+                    } else {
+                        const cleanText = stripShiftLabels(r.remark || r.notes || '');
+                        remarksContent = `
+                            <div class="remarks-cell" title="${escapeHtml(fullRemarkTooltip)}" style="color: ${isVoided ? '#94A3B8' : 'var(--text-muted)'}; font-size: 11.5px;">
+                                ${isVoided ? `<s>${escapeHtml(cleanText)}</s>` : escapeHtml(cleanText)}
+                            </div>
+                            ${isVoided ? `<div style="font-size: 10.5px; color: #DC2626; font-weight: 700; margin-top: 1px;">Void: ${escapeHtml(r.voided_reason || '')}</div>` : ''}
+                        `;
+                    }
+
+                    const actionsContent = isVoided
+                        ? `<span style="color: #94A3B8; font-size: 11px; font-style: italic;">Voided</span>`
+                        : `
+                            <div style="display: flex; gap: 5px; justify-content: flex-end;">
+                                <button type="button" class="btn-badge-action" onclick="openEditRemarkModal(${r.id})" title="Edit Remark">✏️ Remark</button>
+                                <button type="button" class="btn-badge-action btn-badge-void" onclick="openVoidModal(${r.id})" title="Void Entry">🚫 Void</button>
+                            </div>
+                        `;
+
+                    return `
+                        <tr class="${isVoided ? 'row-voided' : ''}">
+                            <td style="font-weight: 700; color: #0F172A; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" title="${escapeHtml(r.trainer_name || '')}">${escapeHtml(r.trainer_name || 'Trainer #' + r.trainer_id)}</td>
+                            <td style="text-align: center;">${phoneDisplay}</td>
+                            <td style="text-align: center; font-weight: 600; color: #334155; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 11.5px;">${r.date}</td>
+                            <td>${loginLoc}</td>
+                            <td>${logoutLoc}</td>
+                            <td style="text-align: center; ${!r.login_time && !isVoided ? 'background-color: #FFF5F5;' : ''}">${loginTimeDisplay}</td>
+                            <td style="text-align: center; ${!r.logout_time && !isVoided ? 'background-color: #FFF5F5;' : ''}">${logoutTimeDisplay}</td>
+                            <td style="text-align: center;">${hoursDisplay}</td>
+                            <td style="text-align: center;">${sourceBadge}${statusBadge}</td>
+                            <td>${remarksContent}</td>
+                            <td style="text-align: right; white-space: nowrap;">${actionsContent}</td>
+                        </tr>
+                    `;
+                }).join('');
+            }
+
+            renderPaginationControls(totalRecords, totalPages, startIdx, endIdx);
+        }
+
+        function renderPaginationControls(totalRecords, totalPages, startIdx, endIdx) {
+            const summaryEl = document.getElementById('paginationSummary');
+            const controlsEl = document.getElementById('paginationControls');
+
+            if (totalRecords === 0) {
+                summaryEl.innerHTML = `Showing <b>0</b> records`;
+                controlsEl.innerHTML = '';
+                return;
+            }
+
+            const displayStart = startIdx + 1;
+            summaryEl.innerHTML = `Showing <b>${displayStart}</b> to <b>${endIdx}</b> of <b>${totalRecords}</b> records (Page <b>${currentPage}</b> of <b>${totalPages}</b>)`;
+
+            if (totalPages <= 1) {
+                controlsEl.innerHTML = '';
+                return;
+            }
+
+            let html = '';
+            // First & Prev buttons
+            html += `<button class="page-btn" onclick="goToPage(1)" ${currentPage === 1 ? 'disabled' : ''} title="First Page">«</button>`;
+            html += `<button class="page-btn" onclick="goToPage(${currentPage - 1})" ${currentPage === 1 ? 'disabled' : ''} title="Previous Page">‹ Prev</button>`;
+
+            // Numeric page buttons (window of 5 pages)
+            let startP = Math.max(1, currentPage - 2);
+            let endP = Math.min(totalPages, startP + 4);
+            if (endP - startP < 4) {
+                startP = Math.max(1, endP - 4);
+            }
+
+            if (startP > 1) {
+                html += `<button class="page-btn" onclick="goToPage(1)">1</button>`;
+                if (startP > 2) html += `<span style="padding: 0 4px; color: var(--text-muted); font-weight: bold;">...</span>`;
+            }
+
+            for (let p = startP; p <= endP; p++) {
+                html += `<button class="page-btn ${p === currentPage ? 'active' : ''}" onclick="goToPage(${p})">${p}</button>`;
+            }
+
+            if (endP < totalPages) {
+                if (endP < totalPages - 1) html += `<span style="padding: 0 4px; color: var(--text-muted); font-weight: bold;">...</span>`;
+                html += `<button class="page-btn" onclick="goToPage(${totalPages})">${totalPages}</button>`;
+            }
+
+            // Next & Last buttons
+            html += `<button class="page-btn" onclick="goToPage(${currentPage + 1})" ${currentPage === totalPages ? 'disabled' : ''} title="Next Page">Next ›</button>`;
+            html += `<button class="page-btn" onclick="goToPage(${totalPages})" ${currentPage === totalPages ? 'disabled' : ''} title="Last Page">»</button>`;
+
+            controlsEl.innerHTML = html;
+        }
+
+        async function fetchTrainers() {
+            try {
+                const res = await fetch('/api/trainers', { headers: getAuthHeaders(), credentials: 'include' });
+                const data = await res.json();
+                const tbody = document.getElementById('trainersTableBody');
+                document.getElementById('trainersCountBadge').innerText = `${data.length} Trainers`;
+
+                window.currentTrainersMap = {};
+                if (!data || data.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="5" style="text-align: center; padding: 20px;">No registered trainers found.</td></tr>';
+                    return;
+                }
+
+                tbody.innerHTML = data.map(t => {
+                    window.currentTrainersMap[t.id] = t;
+                    const isOfficial = (t.role === 'Official Trainer');
+                    const badgeRole = isOfficial 
+                        ? `<span style="background: #ECFDF5; color: #059669; border: 1px solid #A7F3D0; padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 700;">✓ Official Trainer</span>`
+                        : `<span style="background: #FEF2F2; color: #C9182B; border: 1px solid #FECDD3; padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 600;">${escapeHtml(t.role || 'Trainer')}</span>`;
+
+                    return `
+                        <tr>
+                            <td style="font-weight: 700; color: #0F172A;">${escapeHtml(t.name)}</td>
+                            <td style="font-family: monospace; color: #1F2937; font-weight: 600; font-size: 12.5px;">+${escapeHtml(t.phone_number)}</td>
+                            <td>${badgeRole}</td>
+                            <td><span style="color: ${t.is_active ? 'var(--success)' : 'var(--danger)'}; font-weight: 700;">${t.is_active ? 'ACTIVE' : 'INACTIVE'}</span></td>
+                            <td style="text-align: right; white-space: nowrap;">
+                                <button class="btn btn-outline" style="padding: 4px 10px; font-size: 11px;" onclick="editTrainerById(${t.id})">✏️ Edit</button>
+                                <button class="btn btn-danger" style="padding: 4px 10px; font-size: 11px;" onclick="deleteTrainerById(${t.id})">🗑️ Delete</button>
+                            </td>
+                        </tr>
+                    `;
+                }).join('');
+            } catch (err) {
+                console.error("Error fetching trainers:", err);
+            }
+        }
+
+        async function syncGoogleSheetTrainers() {
+            const btn = document.getElementById('btnSyncSheet');
+            const btnHeader = document.getElementById('btnHeaderSyncSheet');
+            if (btn) btn.disabled = true;
+            if (btnHeader) btnHeader.disabled = true;
+
+            showToast("⏳ Pulling official trainer directory from Google Sheet...");
+            try {
+                const res = await fetch('/api/trainers/sync-sheet', { method: 'POST' });
+                const data = await res.json();
+                if (data.status === 'success') {
+                    showToast(`🎉 Mapped & synced ${data.updated_trainers + data.new_trainers} official trainer(s) from Google Sheet!`);
+                    await fetchAttendance();
+                    await fetchTrainers();
+                } else {
+                    showToast("❌ Sheet sync error: " + (data.message || "Unknown error"));
+                }
+            } catch (err) {
+                showToast("❌ Error syncing sheet: " + err.message);
+            } finally {
+                if (btn) btn.disabled = false;
+                if (btnHeader) btnHeader.disabled = false;
+            }
+        }
+
+        function editTrainerById(id) {
+            const t = window.currentTrainersMap[id];
+            if (!t) return;
+            document.getElementById('trId').value = t.id;
+            document.getElementById('trName').value = t.name;
+            document.getElementById('trPhone').value = t.phone_number;
+            document.getElementById('trRole').value = t.role || 'Official Trainer';
+            document.getElementById('trActive').value = t.is_active ? 'YES' : 'NO';
+            document.getElementById('trainerFormTitle').innerText = '✏️ Edit Trainer: ' + t.name;
+            showToast("Editing: " + t.name);
+            document.getElementById('trName').focus();
+        }
+
+        function resetTrainerForm() {
+            document.getElementById('trId').value = '';
+            document.getElementById('trName').value = '';
+            document.getElementById('trPhone').value = '';
+            document.getElementById('trRole').value = 'Official Trainer';
+            document.getElementById('trActive').value = 'YES';
+            document.getElementById('trainerFormTitle').innerText = '➕ Register / Edit Trainer';
+        }
+
+        async function saveTrainer() {
+            const id = document.getElementById('trId').value;
+            const name = document.getElementById('trName').value.trim();
+            const phone = document.getElementById('trPhone').value.trim();
+            const role = document.getElementById('trRole').value;
+            const isActive = document.getElementById('trActive').value === 'YES';
+
+            if (!name || !phone) {
+                showToast("⚠️ Name and Phone Number are required!");
+                return;
+            }
+
+            const payload = { name, phone_number: phone, role, is_active: isActive };
+            const url = id ? `/api/trainers/${id}` : '/api/trainers';
+            const method = id ? 'PUT' : 'POST';
+
+            try {
+                const res = await fetch(url, {
+                    method,
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (res.ok) {
+                    showToast(id ? "✅ Trainer updated successfully!" : "✅ New trainer registered!");
+                    resetTrainerForm();
+                    fetchTrainers();
+                    fetchAttendance();
+                } else {
+                    const err = await res.json();
+                    showToast("❌ " + (err.detail || "Error saving trainer"));
+                }
+            } catch (err) {
+                showToast("❌ Error: " + err.message);
+            }
+        }
+
+        async function deleteTrainerById(id) {
+            const t = window.currentTrainersMap[id];
+            const name = t ? t.name : 'this trainer';
+            if (!confirm(`Are you sure you want to delete ${name}?`)) return;
+
+            try {
+                const res = await fetch(`/api/trainers/${id}`, { method: 'DELETE' });
+                if (res.ok) {
+                    showToast(`✅ Trainer ${name} deleted successfully!`);
+                    fetchTrainers();
+                    fetchAttendance();
+                } else {
+                    showToast("❌ Error deleting trainer");
+                }
+            } catch (err) {
+                showToast("❌ Error: " + err.message);
+            }
+        }
+
+        function exportTrainersList() {
+            window.location.href = '/api/trainers/export';
+        }
+
+        async function loadSettings() {
+            try {
+                const res = await fetch('/api/settings');
+                const data = await res.json();
+                document.getElementById('cfgSmtpHost').value = data.smtp_host || 'smtp.gmail.com';
+                document.getElementById('cfgSmtpPort').value = data.smtp_port || 587;
+                document.getElementById('cfgSenderEmail').value = data.sender_email || '';
+                document.getElementById('cfgSmtpUser').value = data.smtp_username || '';
+                document.getElementById('cfgRecipients').value = data.recipient_emails || '';
+                document.getElementById('cfgWhatsappGroup').value = data.whatsapp_group || 'Robotex India Trainers';
+            } catch (err) {
+                console.error("Error loading settings:", err);
+            }
+        }
+
+        async function saveSettings() {
+            const payload = {
+                smtp_host: document.getElementById('cfgSmtpHost').value.trim(),
+                smtp_port: parseInt(document.getElementById('cfgSmtpPort').value) || 587,
+                sender_email: document.getElementById('cfgSenderEmail').value.trim(),
+                smtp_username: document.getElementById('cfgSmtpUser').value.trim(),
+                smtp_password: document.getElementById('cfgSmtpPass').value.trim() || undefined,
+                recipient_emails: document.getElementById('cfgRecipients').value.trim(),
+                whatsapp_group: document.getElementById('cfgWhatsappGroup').value.trim(),
+                admin_password: document.getElementById('cfgAdminPass').value.trim() || undefined
+            };
+
+            try {
+                const res = await fetch('/api/settings', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                if (res.ok) {
+                    showToast("✅ Settings saved successfully!");
+                    document.getElementById('cfgSmtpPass').value = '';
+                    document.getElementById('cfgAdminPass').value = '';
+                } else {
+                    showToast("❌ Failed to save settings");
+                }
+            } catch (err) {
+                showToast("❌ Error: " + err.message);
+            }
+        }
+
+        function openTestEmailModal() {
+            document.getElementById('testEmailModal').style.display = 'flex';
+        }
+
+        function closeTestEmailModal() {
+            document.getElementById('testEmailModal').style.display = 'none';
+        }
+
+        async function sendTestEmailAction() {
+            const rec = document.getElementById('testEmailInput').value.trim();
+            if (!rec) {
+                alert("Please enter a valid recipient email.");
+                return;
+            }
+
+            const btn = document.getElementById('sendTestEmailBtn');
+            btn.disabled = true;
+            btn.innerText = 'Sending...';
+
+            try {
+                const res = await fetch('/api/settings/test-email', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ recipient_email: rec })
+                });
+
+                const data = await res.json();
+                if (res.ok) {
+                    showToast("✅ " + data.message);
+                    closeTestEmailModal();
+                } else {
+                    alert("❌ SMTP Test Failed:\n" + (data.detail || "Unknown error"));
+                }
+            } catch (err) {
+                alert("❌ Network Error: " + err.message);
+            } finally {
+                btn.disabled = false;
+                btn.innerText = 'Send Test Email';
+            }
+        }
+
+        function getOrdinal(n) {
+            const s = ["th", "st", "nd", "rd"];
+            const v = n % 100;
+            return n + (s[(v - 20) % 10] || s[v] || s[0]);
+        }
+
+        function getWeekOfMonth(d) {
+            const dom = d.getDate();
+            return Math.floor((dom - 1) / 7) + 1;
+        }
+
+        function onWeekTargetChanged(val) {
+            if (!val) return;
+            const d = new Date(val);
+            const dayOfWeek = d.getDay(); // 0 is Sun, 1 is Mon
+            const distanceToMon = (dayOfWeek === 0) ? -6 : 1 - dayOfWeek;
+            const mon = new Date(d);
+            mon.setDate(d.getDate() + distanceToMon);
+            const sat = new Date(mon);
+            sat.setDate(mon.getDate() + 5);
+
+            document.getElementById('repStartDate').value = mon.toISOString().split('T')[0];
+            document.getElementById('repEndDate').value = sat.toISOString().split('T')[0];
+            updateReportPreview();
+        }
+
+        function updateReportControls() {
+            const type = document.querySelector('input[name="repType"]:checked').value;
+            document.getElementById('repWeekGroup').style.display = (type === 'week') ? 'block' : 'none';
+            document.getElementById('repDayGroup').style.display = (type === 'day') ? 'block' : 'none';
+            document.getElementById('repMonthGroup').style.display = (type === 'month') ? 'block' : 'none';
+            document.getElementById('repCustomGroup').style.display = (type === 'custom') ? 'block' : 'none';
+            updateReportPreview();
+        }
+
+        function updateReportPreview() {
+            const type = document.querySelector('input[name="repType"]:checked').value;
+            const fileEl = document.getElementById('repFileNamePreview');
+            const periodEl = document.getElementById('repPeriodPreview');
+            const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+            if (type === 'week') {
+                const sStr = document.getElementById('repStartDate').value;
+                const eStr = document.getElementById('repEndDate').value;
+                if (sStr) {
+                    const parts = sStr.split('-');
+                    const s = new Date(parts[0], parts[1] - 1, parts[2]);
+                    const mName = monthNames[s.getMonth()];
+                    const wNum = getWeekOfMonth(s);
+                    fileEl.innerText = `${mName} ${getOrdinal(wNum)} Week Attendance Report.xlsx`;
+                    periodEl.innerText = `${sStr} to ${eStr}`;
+                }
+            } else if (type === 'day') {
+                const dStr = document.getElementById('repSingleDate').value;
+                if (dStr) {
+                    const parts = dStr.split('-');
+                    const d = new Date(parts[0], parts[1] - 1, parts[2]);
+                    fileEl.innerText = `${d.getDate()} ${monthNames[d.getMonth()]} ${d.getFullYear()} Daily Attendance Report.xlsx`;
+                    periodEl.innerText = `${dStr}`;
+                }
+            } else if (type === 'month') {
+                const mVal = document.getElementById('repMonthPicker').value; // YYYY-MM
+                if (mVal) {
+                    const parts = mVal.split('-');
+                    const mIndex = parseInt(parts[1], 10) - 1;
+                    fileEl.innerText = `${monthNames[mIndex]} ${parts[0]} Monthly Attendance Report.xlsx`;
+                    periodEl.innerText = `${monthNames[mIndex]} ${parts[0]}`;
+                }
+            } else if (type === 'custom') {
+                const s = document.getElementById('repStartDate').value;
+                const e = document.getElementById('repEndDate').value;
+                fileEl.innerText = `Attendance Report ${s} to ${e}.xlsx`;
+                periodEl.innerText = `${s} to ${e}`;
+            }
+        }
+
+        function initDatePickers() {
+            const today = new Date();
+            const dayOfWeek = today.getDay();
+            const distanceToMon = (dayOfWeek === 0) ? -6 : 1 - dayOfWeek;
+            const monday = new Date(today);
+            monday.setDate(today.getDate() + distanceToMon);
+            const saturday = new Date(monday);
+            saturday.setDate(monday.getDate() + 5);
+
+            const todayStr = today.toISOString().split('T')[0];
+            const monStr = monday.toISOString().split('T')[0];
+            const satStr = saturday.toISOString().split('T')[0];
+
+            document.getElementById('repWeekTargetDate').value = todayStr;
+            document.getElementById('repSingleDate').value = todayStr;
+            document.getElementById('repMonthPicker').value = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}`;
+            document.getElementById('repStartDate').value = monStr;
+            document.getElementById('repEndDate').value = satStr;
+
+            updateReportPreview();
+        }
+
+        function downloadCustomReport() {
+            const type = document.querySelector('input[name="repType"]:checked').value;
+            let url = `/api/reports/download-latest?report_type=${type}`;
+            if (type === 'week') {
+                const s = document.getElementById('repStartDate').value;
+                const e = document.getElementById('repEndDate').value;
+                url += `&start_date=${s}&end_date=${e}`;
+            } else if (type === 'day') {
+                const d = document.getElementById('repSingleDate').value;
+                url += `&target_date=${d}&start_date=${d}&end_date=${d}`;
+            } else if (type === 'month') {
+                const m = document.getElementById('repMonthPicker').value;
+                url += `&month=${m}`;
+            } else if (type === 'custom') {
+                const s = document.getElementById('repStartDate').value;
+                const e = document.getElementById('repEndDate').value;
+                url += `&start_date=${s}&end_date=${e}`;
+            }
+            window.location.href = url;
+        }
+
+        async function triggerEmailDispatch() {
+            const type = document.querySelector('input[name="repType"]:checked').value;
+            let payload = { report_type: type, send_email: true };
+            if (type === 'week' || type === 'custom') {
+                payload.start_date = document.getElementById('repStartDate').value;
+                payload.end_date = document.getElementById('repEndDate').value;
+            } else if (type === 'day') {
+                payload.start_date = document.getElementById('repSingleDate').value;
+                payload.end_date = document.getElementById('repSingleDate').value;
+            } else if (type === 'month') {
+                const mVal = document.getElementById('repMonthPicker').value;
+                if (mVal) {
+                    const parts = mVal.split('-');
+                    const y = parseInt(parts[0], 10);
+                    const m = parseInt(parts[1], 10);
+                    const lastDay = new Date(y, m, 0).getDate();
+                    payload.start_date = `${y}-${String(m).padStart(2, '0')}-01`;
+                    payload.end_date = `${y}-${String(m).padStart(2, '0')}-${String(lastDay).padStart(2, '0')}`;
+                }
+            }
+
+            if (!confirm(`Generate and dispatch attendance report for ${payload.start_date} to ${payload.end_date} to management recipients?`)) return;
+
+            showToast("⏳ Generating and sending report...");
+            try {
+                const res = await fetch('/api/reports/generate', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                const data = await res.json();
+                if (data.email_sent) {
+                    showToast(`✅ ${data.filename || 'Report'} successfully emailed to all managers!`);
+                } else {
+                    showToast("⚠️ Report generated, but email failed (verify SMTP settings)");
+                }
+            } catch (err) {
+                showToast("❌ Error: " + err.message);
+            }
+        }
+
+        async function syncWhatsAppMessages() {
+            const btnHeader = document.getElementById('btnSyncWhatsApp');
+            const btnTable = document.getElementById('btnTableSync');
+            const spinner = document.getElementById('syncSpinner');
+
+            if (btnHeader) btnHeader.disabled = true;
+            if (btnTable) btnTable.disabled = true;
+            if (spinner) spinner.style.animation = 'spin 1s linear infinite';
+
+            showToast("⏳ Scanning WhatsApp group for any missed logins/logouts...");
+
+            try {
+                const res = await fetch('/api/whatsapp/sync?minutes=1440', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' }
+                });
+                const data = await res.json();
+                if (data.status === 'success') {
+                    if (data.synced_count > 0) {
+                        showToast(`🎉 Recovered & synced ${data.synced_count} attendance record(s) from WhatsApp group!`);
+                    } else {
+                        showToast(`✅ All up to date! Scanned ${data.total_scanned} group messages, 0 missed.`);
+                    }
+                    await fetchAttendance();
+                    await fetchTrainers();
+                } else {
+                    showToast("❌ " + (data.message || "Sync failed"));
+                }
+            } catch (err) {
+                showToast("❌ Sync failed: " + err.message);
+            } finally {
+                if (btnHeader) btnHeader.disabled = false;
+                if (btnTable) btnTable.disabled = false;
+                if (spinner) spinner.style.animation = '';
+            }
+        }
+
+        function escapeHtml(str) {
+            if (str === null || str === undefined) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        async function initDashboard() {
+            const todayStr = getTodayDateStr();
+            const lblToday = document.getElementById('lblTodayDate');
+            if (lblToday) lblToday.innerText = formatDisplayDate(todayStr);
+
+            const dtPicker = document.getElementById('attendanceDatePicker');
+            if (dtPicker) {
+                dtPicker.max = todayStr;
+            }
+
+            // Ensure search and filters are pristine on start
+            const searchInput = document.getElementById('attendanceSearchInput');
+            if (searchInput) searchInput.value = '';
+            const btnClear = document.getElementById('btnClearSearch');
+            if (btnClear) btnClear.style.display = 'none';
+            const statusFilter = document.getElementById('attendanceStatusFilter');
+            if (statusFilter) statusFilter.value = 'ALL';
+
+            await fetchAttendance();
+            await fetchTrainers();
+            initDatePickers();
+            // Automatically pull any new official names from Google Sheet on start
+            syncGoogleSheetTrainers();
+        }
+
+        checkAuth();
+    </script>
+</body>
+</html>

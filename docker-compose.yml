@@ -1,0 +1,41 @@
+services:
+  # FastAPI Application (Attendance Automation Engine & Web Portal)
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: attendance-api
+    restart: always
+    ports:
+      - "127.0.0.1:8000:8000"
+    env_file:
+      - .env
+    volumes:
+      - ./attendance.db:/app/attendance.db
+      - ./media_uploads:/app/media_uploads
+      - ./reports:/app/reports
+      - ./templates:/app/templates
+    environment:
+      - DATABASE_URL=sqlite:////app/attendance.db
+      - MEDIA_STORAGE_DIR=/app/media_uploads
+
+  # Nginx Reverse Proxy
+  nginx:
+    image: nginx:latest
+    container_name: attendance-nginx
+    restart: always
+    ports:
+      - "8080:80"
+      - "80:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./media_uploads:/app/media_uploads:ro
+    depends_on:
+      - api
+
+  # Cloudflare Tunnel (Binds https://robotexerp.online directly to your machine)
+  tunnel:
+    image: cloudflare/cloudflared:latest
+    container_name: attendance-tunnel
+    restart: always
+    command: tunnel run --token ${CLOUDFLARE_TUNNEL_TOKEN}
